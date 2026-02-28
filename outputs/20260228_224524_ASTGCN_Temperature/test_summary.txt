@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           ASTGCN
+  Element:         Temperature
+  Timestamp:       20260228_224524
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_224524_ASTGCN_Temperature
+============================================================
+
+[Model Info]
+  Trainable params:    2,470,484
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        100
+  Best epoch:          100
+  Training time:       37.5 min
+  Best val loss:       5.3777
+  Best val MAE:        1.6077
+  Best val RMSE:       2.3196
+
+[Experiment Config]
+  Batch size:          16
+  Accumulation steps:  4
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.0001
+  Early stop:          True
+  Patience:            10
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            2.0385
+  Test RMSE:           2.8515
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        1.7742        2.5630
+     2        1.8185        2.6232
+     3        1.5969        2.2863
+     4        1.8557        2.5660
+     5        2.0137        2.8387
+     6        2.1587        3.0315
+     7        1.9578        2.7233
+     8        2.1958        3.0137
+     9        2.1272        2.9383
+    10        2.2879        3.1131
+    11        2.3414        3.1461
+    12        2.3346        3.2158
+------------------------------------------------------------
+   Avg        2.0385        2.8515
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_224524_ASTGCN_Temperature\evaluate_cache\2026_02_28_23_23_35_ASTGCN_Temperature_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_224524_ASTGCN_Temperature\evaluate_cache\2026_02_28_23_23_38_ASTGCN_Temperature_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_224524_ASTGCN_Temperature\test_summary.txt
+============================================================

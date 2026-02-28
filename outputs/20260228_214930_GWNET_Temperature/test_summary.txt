@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           GWNET
+  Element:         Temperature
+  Timestamp:       20260228_214930
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_214930_GWNET_Temperature
+============================================================
+
+[Model Info]
+  Trainable params:    288,044
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        66
+  Best epoch:          51
+  Training time:       11.7 min
+  Best val loss:       0.8736
+  Best val MAE:        0.8738
+  Best val RMSE:       1.4514
+
+[Experiment Config]
+  Batch size:          32
+  Accumulation steps:  2
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.001
+  Early stop:          True
+  Patience:            15
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            0.8833
+  Test RMSE:           1.4614
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        0.3168        0.4689
+     2        0.4495        0.6800
+     3        0.6109        0.9665
+     4        0.7297        1.1421
+     5        0.8061        1.2656
+     6        0.9048        1.4378
+     7        0.9680        1.5296
+     8        1.0268        1.6139
+     9        1.1042        1.7470
+    10        1.1583        1.8148
+    11        1.2436        1.9418
+    12        1.2806        1.9944
+------------------------------------------------------------
+   Avg        0.8833        1.4614
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_214930_GWNET_Temperature\evaluate_cache\2026_02_28_22_01_39_GWNET_Temperature_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_214930_GWNET_Temperature\evaluate_cache\2026_02_28_22_01_51_GWNET_Temperature_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260228_214930_GWNET_Temperature\test_summary.txt
+============================================================
