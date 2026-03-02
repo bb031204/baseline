@@ -136,7 +136,7 @@ MODEL_DEFAULTS = {
     "STGNN": {
         "hidden_size": 64, "num_layers": 2, "dropout": 0.3,
         "lr": 0.001, "G_method": "mtgnn", "G_k": 3, "G_dim": 10, "G_alpha": 3,
-        "T_ks": [2, 3, 6, 7], "T_dilation": 1,
+        "T_ks": [2, 3, 4, 5], "T_dilation": 1,  # 修改：原[2,3,6,7]导致感受野13>12
         "R_routing": ["T", "S", "T"], "mid_channel": 64,
         "skip_channel": 64, "end_channel": 64,
         "S_hop": 2, "S_hopalpha": 0.5, "S_fusion": "concat", "G_mix": 0.5,

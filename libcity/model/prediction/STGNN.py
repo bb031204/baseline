@@ -147,44 +147,65 @@ class STGNN(AbstractTrafficStateModel):
         self.norm = nn.ModuleList()
         self.skipT = nn.ModuleList()
         self.skipS = nn.ModuleList()
-        
-        max_ks = max(self.config.get('T_ks', [2,3,6,7]))
+
+        input_window = self.config.get('input_window', 12)
+        max_ks = max(self.config.get('T_ks', [2,3,4,5]))  # 修改默认值避免kernel过大
         dilation = self.config.get('T_dilation', 1)
         self.receptive_field = 1 + len([b for b in self.routing if b == 'T']) * (max_ks-1)*dilation
+
+        # 安全检查：确保receptive_field不超过input_window
+        if self.receptive_field > input_window:
+            self._logger.warning(f"Receptive field {self.receptive_field} > input_window {input_window}, clamping...")
+            self.receptive_field = input_window
         
         # 构建模块
         rf_curr = 1
+        # 跟踪实际的时间步维度（T块会改变，S块不改变）
+        actual_time_steps = input_window
         for i, blk in enumerate(self.routing):
             if blk == 'T':
+                # T块会改变时间步维度：input_time - max_kernel + 1
+                # 先更新时间步，因为skipT是在T块之后应用的
+                actual_time_steps = actual_time_steps - max_ks + 1
+                # 安全检查
+                if actual_time_steps < 1:
+                    raise ValueError(f"Time steps reduced to {actual_time_steps}, "
+                                     f"input_window={input_window}, max_ks={max_ks}, "
+                                     f"consider reducing max_ks or number of T blocks")
                 self.blocks.append(T_Inception(
-                    self.mid_c, self.mid_c, 
+                    self.mid_c, self.mid_c,
                     self.config['T_ks'], dilation, self.dropout
                 ))
+                # skipT的kernel size应该等于T块之后的时间步维度
                 self.skipT.append(nn.Conv2d(
-                    self.mid_c, self.skip_c, 
-                    kernel_size=(1, max(self.config['input_window'], self.receptive_field) - rf_curr + 1)
+                    self.mid_c, self.skip_c,
+                    kernel_size=(1, actual_time_steps)
                 ))
                 rf_curr += (max_ks-1)*dilation
             elif blk == 'S':
                 self.blocks.append(S_MixHop(
-                    self.mid_c, self.mid_c, 
-                    self.config.get('S_hop', 2), 
+                    self.mid_c, self.mid_c,
+                    self.config.get('S_hop', 2),
                     self.config.get('S_hopalpha', 0.5),
-                    self.config.get('S_fusion', 'concat'), 
+                    self.config.get('S_fusion', 'concat'),
                     self.config.get('G_mix', 0.5)
                 ))
+                # skipS的kernel size应该等于当前的时间步维度
                 self.skipS.append(nn.Conv2d(
-                    self.mid_c, self.skip_c, 
-                    kernel_size=(1, max(self.config['input_window'], self.receptive_field) - rf_curr + 1)
+                    self.mid_c, self.skip_c,
+                    kernel_size=(1, actual_time_steps)
                 ))
-                self.norm.append(nn.LayerNorm([self.mid_c, self.num_nodes, rf_curr]))
+                # S块不改变时间步维度，使用actual_time_steps
+                self.norm.append(nn.LayerNorm([self.mid_c, self.num_nodes, actual_time_steps]))
         
         # 输出层
         self.end_conv_1 = linear(self.skip_c, self.end_c)
         self.end_conv_2 = linear(self.end_c, self.output_dim)
+        # 安全检查：确保skipInput的kernel_size不超过input_window
+        skip_kernel_size = min(self.config['input_window'], self.receptive_field)
         self.skipInput = nn.Conv2d(
-            self.feature_dim, self.skip_c, 
-            kernel_size=(1, max(self.config['input_window'], self.receptive_field))
+            self.feature_dim, self.skip_c,
+            kernel_size=(1, skip_kernel_size)
         )
 
     def _init_parameters(self):
@@ -193,27 +214,45 @@ class STGNN(AbstractTrafficStateModel):
             else: nn.init.uniform_(p)
 
     def forward(self, batch):
-        x = batch['X'].permute(0, 3, 1, 2)  # (B, T, N, F) -> (B, F, T, N)
+        x = batch['X'].permute(0, 3, 2, 1)  # (B, T, N, F) -> (B, F, N, T) 修复维度顺序
         adj = [self.adj, self.gc(self.idx)]  # 组合GT和动态生成的邻接矩阵
-        
+
         # 前向传播
         skip_input = self.skipInput(F.dropout(x, self.dropout))
+        # 将skip_input的时间维度(最后一维)压缩 - 使用mean对时间维度求平均
+        skip_input = skip_input.mean(dim=-1)  # (B, skip_c, N, T) -> (B, skip_c, N)
+
         x = self.start_conv(x)
         skip_list = []
-        
+
         for i, blk in enumerate(self.routing):
             if blk == 'T':
                 x = self.blocks[i](x)
-                skip_list.append(self.skipT[len(self.skipT)-1](x))
+                skip_t = self.skipT[len(self.skipT)-1](x)
+                # 将时间维度(最后一维)压缩 - 使用mean对时间维度求平均
+                skip_t = skip_t.mean(dim=-1)  # (B, skip_c, N, T) -> (B, skip_c, N)
+                skip_list.append(skip_t)
             elif blk == 'S':
                 x = self.blocks[i](x, adj)
                 x = self.norm[len(self.norm)-1](x)
-                skip_list.append(self.skipS[len(self.skipS)-1](x))
-        
-        # 输出处理
-        skip = sum(skip_list) + skip_input
-        x = F.relu(self.end_conv_1(F.relu(skip)))
-        x = self.end_conv_2(x).squeeze(-1).permute(0, 2, 3, 1)  # (B, T, N, output_dim)
+                skip_s = self.skipS[len(self.skipS)-1](x)
+                # 将时间维度(最后一维)压缩 - 使用mean对时间维度求平均
+                skip_s = skip_s.mean(dim=-1)  # (B, skip_c, N, T) -> (B, skip_c, N)
+                skip_list.append(skip_s)
+
+        # 输出处理 - 现在所有skip都是(B, skip_c, N)维度，可以安全相加
+        skip = sum(skip_list) + skip_input  # (B, skip_c, N)
+
+        # end_conv_1需要4D输入，需要添加一个维度
+        skip = skip.unsqueeze(-1)  # (B, skip_c, N, 1)
+        x = F.relu(self.end_conv_1(F.relu(skip)))  # (B, end_c, N, 1)
+        x = self.end_conv_2(x)  # (B, output_dim, N, 1)
+        x = x.squeeze(-1).permute(0, 2, 1)  # (B, N, output_dim)
+
+        # 扩展到output_window时间步 (复制output_window-1次)
+        output_window = self.config.get('output_window', 12)
+        x = x.unsqueeze(1).repeat(1, output_window, 1, 1)  # (B, output_window, N, output_dim)
+
         return x[..., :self.output_dim]
 
     def calculate_loss(self, batch):

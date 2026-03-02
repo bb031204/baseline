@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           LSTM
+  Element:         Temperature
+  Timestamp:       20260301_000848
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260301_000848_LSTM_Temperature
+============================================================
+
+[Model Info]
+  Trainable params:    1,639,680
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        51
+  Best epoch:          41
+  Training time:       2.3 min
+  Best val loss:       2.5567
+  Best val MAE:        2.5593
+  Best val RMSE:       3.9274
+
+[Experiment Config]
+  Batch size:          16
+  Accumulation steps:  4
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.01
+  Early stop:          True
+  Patience:            10
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            2.8571
+  Test RMSE:           4.2057
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        3.2879        4.7879
+     2        3.0006        4.3793
+     3        2.8583        4.1838
+     4        2.8019        4.1065
+     5        2.7761        4.0769
+     6        2.7290        4.0176
+     7        2.7224        4.0251
+     8        2.7444        4.0609
+     9        2.7607        4.0929
+    10        2.7729        4.1117
+    11        2.8763        4.2409
+    12        2.9546        4.3236
+------------------------------------------------------------
+   Avg        2.8571        4.2057
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260301_000848_LSTM_Temperature\evaluate_cache\2026_03_01_00_11_23_RNN_Temperature_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260301_000848_LSTM_Temperature\evaluate_cache\2026_03_01_00_11_26_RNN_Temperature_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260301_000848_LSTM_Temperature\test_summary.txt
+============================================================

@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           STGCN
+  Element:         Cloud
+  Timestamp:       20260302_185229
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_185229_STGCN_Cloud
+============================================================
+
+[Model Info]
+  Trainable params:    680,353
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        18
+  Best epoch:          8
+  Training time:       3.2 min
+  Best val loss:       0.0823
+  Best val MAE:        0.2158
+  Best val RMSE:       0.2868
+
+[Experiment Config]
+  Batch size:          16
+  Accumulation steps:  4
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.001
+  Early stop:          True
+  Patience:            10
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            0.2235
+  Test RMSE:           0.2921
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        0.0815        0.1161
+     2        0.1657        0.2068
+     3        0.2110        0.2614
+     4        0.2248        0.2781
+     5        0.2300        0.2862
+     6        0.2411        0.2965
+     7        0.2499        0.3087
+     8        0.2545        0.3182
+     9        0.2560        0.3272
+    10        0.2558        0.3350
+    11        0.2552        0.3406
+    12        0.2570        0.3469
+------------------------------------------------------------
+   Avg        0.2235        0.2921
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_185229_STGCN_Cloud\evaluate_cache\2026_03_02_18_56_24_STGCN_Cloud_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_185229_STGCN_Cloud\evaluate_cache\2026_03_02_18_56_27_STGCN_Cloud_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_185229_STGCN_Cloud\test_summary.txt
+============================================================
