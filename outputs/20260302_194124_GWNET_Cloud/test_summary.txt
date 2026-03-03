@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           GWNET
+  Element:         Cloud
+  Timestamp:       20260302_194124
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_194124_GWNET_Cloud
+============================================================
+
+[Model Info]
+  Trainable params:    288,044
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        98
+  Best epoch:          88
+  Training time:       17.8 min
+  Best val loss:       0.1503
+  Best val MAE:        0.1551
+  Best val RMSE:       0.2491
+
+[Experiment Config]
+  Batch size:          16
+  Accumulation steps:  4
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.001
+  Early stop:          True
+  Patience:            10
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            0.1539
+  Test RMSE:           0.2485
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        0.0602        0.1091
+     2        0.0940        0.1647
+     3        0.1184        0.2000
+     4        0.1367        0.2238
+     5        0.1514        0.2407
+     6        0.1627        0.2551
+     7        0.1721        0.2663
+     8        0.1792        0.2759
+     9        0.1858        0.2841
+    10        0.1914        0.2905
+    11        0.1951        0.2946
+    12        0.2001        0.3000
+------------------------------------------------------------
+   Avg        0.1539        0.2485
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_194124_GWNET_Cloud\evaluate_cache\2026_03_02_20_00_08_GWNET_Cloud_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_194124_GWNET_Cloud\evaluate_cache\2026_03_02_20_00_11_GWNET_Cloud_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_194124_GWNET_Cloud\test_summary.txt
+============================================================

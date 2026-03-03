@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           GRU
+  Element:         Cloud
+  Timestamp:       20260302_224928
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_224928_GRU_Cloud
+============================================================
+
+[Model Info]
+  Trainable params:    1,242,240
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        36
+  Best epoch:          26
+  Training time:       1.5 min
+  Best val loss:       0.2174
+  Best val MAE:        0.2434
+  Best val RMSE:       0.3556
+
+[Experiment Config]
+  Batch size:          16
+  Accumulation steps:  4
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.01
+  Early stop:          True
+  Patience:            10
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            0.2416
+  Test RMSE:           0.3510
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        0.2416        0.3508
+     2        0.2414        0.3509
+     3        0.2414        0.3508
+     4        0.2409        0.3504
+     5        0.2413        0.3508
+     6        0.2416        0.3513
+     7        0.2418        0.3515
+     8        0.2417        0.3512
+     9        0.2420        0.3516
+    10        0.2421        0.3519
+    11        0.2410        0.3493
+    12        0.2423        0.3512
+------------------------------------------------------------
+   Avg        0.2416        0.3510
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_224928_GRU_Cloud\evaluate_cache\2026_03_02_22_51_18_RNN_Cloud_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_224928_GRU_Cloud\evaluate_cache\2026_03_02_22_51_20_RNN_Cloud_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_224928_GRU_Cloud\test_summary.txt
+============================================================

@@ -1,0 +1,1542 @@
+2026-03-02 21:10:45,987 - Baseline_ASTGCN_Cloud - INFO - Log file: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\train_20260302_211045_ASTGCN_Cloud.log
+2026-03-02 21:10:45,989 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:10:45,989 - Baseline_ASTGCN_Cloud - INFO - Baseline Experiment
+2026-03-02 21:10:45,989 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:10:45,994 - Baseline_ASTGCN_Cloud - INFO -   Model:   ASTGCN
+2026-03-02 21:10:45,999 - Baseline_ASTGCN_Cloud - INFO -   Element: Cloud
+2026-03-02 21:10:46,013 - Baseline_ASTGCN_Cloud - INFO -   Output:  D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud
+2026-03-02 21:10:46,015 - Baseline_ASTGCN_Cloud - INFO -   Time:    20260302_211045
+2026-03-02 21:10:46,020 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:10:46,141 - Baseline_ASTGCN_Cloud - INFO - Random seed: 42
+2026-03-02 21:10:46,145 - Baseline_ASTGCN_Cloud - INFO - Config saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\config.json
+2026-03-02 21:10:46,145 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:10:46,145 - Baseline_ASTGCN_Cloud - INFO - Loading data...
+2026-03-02 21:10:46,145 - root - INFO - ============================================================
+2026-03-02 21:10:46,149 - root - INFO - Loading PKL dataset: Cloud
+2026-03-02 21:10:46,149 - root - INFO -   Kelvin to Celsius: False
+2026-03-02 21:10:46,149 - root - INFO -   Context mask: [True, True, True, True, True, True, True, False]
+2026-03-02 21:10:46,149 - root - INFO -   Selected context features: 7/8
+2026-03-02 21:10:46,149 - root - INFO - ============================================================
+2026-03-02 21:10:46,154 - root - INFO - Loading D:/bishe/WYB\cloud_cover\trn.pkl
+2026-03-02 21:10:52,370 - root - INFO - Loading D:/bishe/WYB\cloud_cover\val.pkl
+2026-03-02 21:10:53,403 - root - INFO - Loading D:/bishe/WYB\cloud_cover\test.pkl
+2026-03-02 21:11:01,860 - root - INFO -   Train: x=(2300, 12, 2048, 1), y=(2300, 12, 2048, 1)
+2026-03-02 21:11:01,866 - root - INFO -   Val:   x=(329, 12, 2048, 1), y=(329, 12, 2048, 1)
+2026-03-02 21:11:01,866 - root - INFO -   Test:  x=(657, 12, 2048, 1), y=(657, 12, 2048, 1)
+2026-03-02 21:11:01,870 - root - INFO - ============================================================
+2026-03-02 21:11:01,876 - root - INFO - [Sampling] 样本采样...
+2026-03-02 21:11:01,881 - root - INFO -   Train: 2300 -> 1150 samples (50%)
+2026-03-02 21:11:06,040 - root - INFO -   Val: 使用全部样本 (ratio=1.0)
+2026-03-02 21:11:06,045 - root - INFO -   Test: 使用全部样本 (ratio=1.0)
+2026-03-02 21:11:06,050 - root - INFO - [OK] 样本采样完成
+2026-03-02 21:11:06,050 - root - INFO - ============================================================
+2026-03-02 21:11:06,050 - root - INFO - Loading D:/bishe/WYB\cloud_cover\position.pkl
+2026-03-02 21:11:06,092 - root - INFO - [Sampling] Station sampling: 2048 -> 768
+2026-03-02 21:11:06,092 - root - INFO -   站点索引范围: 1 ~ 2044
+2026-03-02 21:11:10,819 - root - INFO -   Stations: 768
+2026-03-02 21:11:10,821 - root - INFO -   Train: (1150, 12, 768, 1), Val: (329, 12, 768, 1), Test: (657, 12, 768, 1)
+2026-03-02 21:11:12,594 - root - INFO -   Context features: 7 dimensions
+2026-03-02 21:11:12,600 - root - INFO - ============================================================
+2026-03-02 21:11:12,600 - root - INFO - Fitting StandardScaler (sklearn, same as HyperGKAN)...
+2026-03-02 21:11:13,665 - root - INFO -   Weather scaler mean: [0.67175569]
+2026-03-02 21:11:13,665 - root - INFO -   Weather scaler std:  [0.36288914]
+2026-03-02 21:11:27,000 - root - INFO -   Concatenated: weather(1) + context(7) = 8
+2026-03-02 21:11:27,000 - root - INFO - ============================================================
+2026-03-02 21:11:27,000 - root - INFO - Building adjacency matrix from position data (768 stations)...
+2026-03-02 21:11:29,378 - root - INFO - Adjacency matrix built: shape=(768, 768), non-zero=185624/589824
+2026-03-02 21:11:29,378 - root - INFO - ============================================================
+2026-03-02 21:11:29,378 - root - INFO - Creating DataLoaders...
+2026-03-02 21:11:29,485 - root - INFO -   Train batches: 72
+2026-03-02 21:11:29,485 - root - INFO -   Val batches:   21
+2026-03-02 21:11:29,485 - root - INFO -   Test batches:  42
+2026-03-02 21:11:29,485 - root - INFO -   Feature dim:   8 (weather=1 + context=7)
+2026-03-02 21:11:29,485 - root - INFO -   Output dim:    1
+2026-03-02 21:11:29,485 - root - INFO -   Num nodes:     768
+2026-03-02 21:11:29,488 - root - INFO - ============================================================
+2026-03-02 21:11:29,895 - Baseline_ASTGCN_Cloud - INFO - Data loaded successfully
+2026-03-02 21:11:29,895 - Baseline_ASTGCN_Cloud - INFO - Data loaded successfully
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Num nodes:    768
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Num nodes:    768
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Feature dim:  8
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Feature dim:  8
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Output dim:   1
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Output dim:   1
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Adj mx shape: (768, 768)
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO -   Adj mx shape: (768, 768)
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO - Creating model...
+2026-03-02 21:11:29,901 - Baseline_ASTGCN_Cloud - INFO - Creating model...
+2026-03-02 21:11:32,547 - Baseline_ASTGCN_Cloud - INFO - Model: ASTGCN
+2026-03-02 21:11:32,547 - Baseline_ASTGCN_Cloud - INFO - Model: ASTGCN
+2026-03-02 21:11:32,547 - Baseline_ASTGCN_Cloud - INFO - Trainable parameters: 2,470,484
+2026-03-02 21:11:32,547 - Baseline_ASTGCN_Cloud - INFO - Trainable parameters: 2,470,484
+2026-03-02 21:11:32,563 - root - INFO - ASTGCN(
+  (ASTGCN_submodule): ASTGCNSubmodule(
+    (BlockList): ModuleList(
+      (0): ASTGCNBlock(
+        (TAt): TemporalAttentionLayer()
+        (SAt): SpatialAttentionLayer()
+        (cheb_conv_SAt): ChebConvWithSAt(
+          (Theta): ParameterList(
+              (0): Parameter containing: [torch.float32 of size 8x64 (cuda:0)]
+              (1): Parameter containing: [torch.float32 of size 8x64 (cuda:0)]
+              (2): Parameter containing: [torch.float32 of size 8x64 (cuda:0)]
+          )
+        )
+        (time_conv): Conv2d(64, 64, kernel_size=(1, 3), stride=(1, 1), padding=(0, 1))
+        (residual_conv): Conv2d(8, 64, kernel_size=(1, 1), stride=(1, 1))
+        (ln): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      )
+      (1): ASTGCNBlock(
+        (TAt): TemporalAttentionLayer()
+        (SAt): SpatialAttentionLayer()
+        (cheb_conv_SAt): ChebConvWithSAt(
+          (Theta): ParameterList(
+              (0): Parameter containing: [torch.float32 of size 64x64 (cuda:0)]
+              (1): Parameter containing: [torch.float32 of size 64x64 (cuda:0)]
+              (2): Parameter containing: [torch.float32 of size 64x64 (cuda:0)]
+          )
+        )
+        (time_conv): Conv2d(64, 64, kernel_size=(1, 3), stride=(1, 1), padding=(0, 1))
+        (residual_conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+        (ln): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      )
+    )
+    (final_conv): Conv2d(12, 12, kernel_size=(1, 64), stride=(1, 1))
+  )
+)
+2026-03-02 21:11:32,567 - root - INFO - ASTGCN_submodule.BlockList.0.TAt.U1	torch.Size([768])	cuda:0	True
+2026-03-02 21:11:32,568 - root - INFO - ASTGCN_submodule.BlockList.0.TAt.U2	torch.Size([8, 768])	cuda:0	True
+2026-03-02 21:11:32,569 - root - INFO - ASTGCN_submodule.BlockList.0.TAt.U3	torch.Size([8])	cuda:0	True
+2026-03-02 21:11:32,570 - root - INFO - ASTGCN_submodule.BlockList.0.TAt.be	torch.Size([1, 12, 12])	cuda:0	True
+2026-03-02 21:11:32,570 - root - INFO - ASTGCN_submodule.BlockList.0.TAt.Ve	torch.Size([12, 12])	cuda:0	True
+2026-03-02 21:11:32,570 - root - INFO - ASTGCN_submodule.BlockList.0.SAt.W1	torch.Size([12])	cuda:0	True
+2026-03-02 21:11:32,571 - root - INFO - ASTGCN_submodule.BlockList.0.SAt.W2	torch.Size([8, 12])	cuda:0	True
+2026-03-02 21:11:32,571 - root - INFO - ASTGCN_submodule.BlockList.0.SAt.W3	torch.Size([8])	cuda:0	True
+2026-03-02 21:11:32,571 - root - INFO - ASTGCN_submodule.BlockList.0.SAt.bs	torch.Size([1, 768, 768])	cuda:0	True
+2026-03-02 21:11:32,572 - root - INFO - ASTGCN_submodule.BlockList.0.SAt.Vs	torch.Size([768, 768])	cuda:0	True
+2026-03-02 21:11:32,572 - root - INFO - ASTGCN_submodule.BlockList.0.cheb_conv_SAt.Theta.0	torch.Size([8, 64])	cuda:0	True
+2026-03-02 21:11:32,572 - root - INFO - ASTGCN_submodule.BlockList.0.cheb_conv_SAt.Theta.1	torch.Size([8, 64])	cuda:0	True
+2026-03-02 21:11:32,573 - root - INFO - ASTGCN_submodule.BlockList.0.cheb_conv_SAt.Theta.2	torch.Size([8, 64])	cuda:0	True
+2026-03-02 21:11:32,573 - root - INFO - ASTGCN_submodule.BlockList.0.time_conv.weight	torch.Size([64, 64, 1, 3])	cuda:0	True
+2026-03-02 21:11:32,573 - root - INFO - ASTGCN_submodule.BlockList.0.time_conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,574 - root - INFO - ASTGCN_submodule.BlockList.0.residual_conv.weight	torch.Size([64, 8, 1, 1])	cuda:0	True
+2026-03-02 21:11:32,574 - root - INFO - ASTGCN_submodule.BlockList.0.residual_conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,574 - root - INFO - ASTGCN_submodule.BlockList.0.ln.weight	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,575 - root - INFO - ASTGCN_submodule.BlockList.0.ln.bias	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,575 - root - INFO - ASTGCN_submodule.BlockList.1.TAt.U1	torch.Size([768])	cuda:0	True
+2026-03-02 21:11:32,576 - root - INFO - ASTGCN_submodule.BlockList.1.TAt.U2	torch.Size([64, 768])	cuda:0	True
+2026-03-02 21:11:32,576 - root - INFO - ASTGCN_submodule.BlockList.1.TAt.U3	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,576 - root - INFO - ASTGCN_submodule.BlockList.1.TAt.be	torch.Size([1, 12, 12])	cuda:0	True
+2026-03-02 21:11:32,576 - root - INFO - ASTGCN_submodule.BlockList.1.TAt.Ve	torch.Size([12, 12])	cuda:0	True
+2026-03-02 21:11:32,577 - root - INFO - ASTGCN_submodule.BlockList.1.SAt.W1	torch.Size([12])	cuda:0	True
+2026-03-02 21:11:32,577 - root - INFO - ASTGCN_submodule.BlockList.1.SAt.W2	torch.Size([64, 12])	cuda:0	True
+2026-03-02 21:11:32,577 - root - INFO - ASTGCN_submodule.BlockList.1.SAt.W3	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,577 - root - INFO - ASTGCN_submodule.BlockList.1.SAt.bs	torch.Size([1, 768, 768])	cuda:0	True
+2026-03-02 21:11:32,577 - root - INFO - ASTGCN_submodule.BlockList.1.SAt.Vs	torch.Size([768, 768])	cuda:0	True
+2026-03-02 21:11:32,578 - root - INFO - ASTGCN_submodule.BlockList.1.cheb_conv_SAt.Theta.0	torch.Size([64, 64])	cuda:0	True
+2026-03-02 21:11:32,579 - root - INFO - ASTGCN_submodule.BlockList.1.cheb_conv_SAt.Theta.1	torch.Size([64, 64])	cuda:0	True
+2026-03-02 21:11:32,579 - root - INFO - ASTGCN_submodule.BlockList.1.cheb_conv_SAt.Theta.2	torch.Size([64, 64])	cuda:0	True
+2026-03-02 21:11:32,579 - root - INFO - ASTGCN_submodule.BlockList.1.time_conv.weight	torch.Size([64, 64, 1, 3])	cuda:0	True
+2026-03-02 21:11:32,580 - root - INFO - ASTGCN_submodule.BlockList.1.time_conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,580 - root - INFO - ASTGCN_submodule.BlockList.1.residual_conv.weight	torch.Size([64, 64, 1, 1])	cuda:0	True
+2026-03-02 21:11:32,580 - root - INFO - ASTGCN_submodule.BlockList.1.residual_conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,581 - root - INFO - ASTGCN_submodule.BlockList.1.ln.weight	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,581 - root - INFO - ASTGCN_submodule.BlockList.1.ln.bias	torch.Size([64])	cuda:0	True
+2026-03-02 21:11:32,581 - root - INFO - ASTGCN_submodule.final_conv.weight	torch.Size([12, 12, 1, 64])	cuda:0	True
+2026-03-02 21:11:32,582 - root - INFO - ASTGCN_submodule.final_conv.bias	torch.Size([12])	cuda:0	True
+2026-03-02 21:11:32,582 - root - INFO - Total parameter numbers: 2470484
+2026-03-02 21:11:32,582 - root - INFO - You select `adam` optimizer.
+2026-03-02 21:11:34,107 - root - WARNING - Received none train loss func and will use the loss func defined in the model.
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO - Executor: MeteoExecutor
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO - Executor: MeteoExecutor
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO -   Cache dir: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\model_cache
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO -   Cache dir: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\model_cache
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO -   Eval dir:  D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\evaluate_cache
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO -   Eval dir:  D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\evaluate_cache
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO - Starting training...
+2026-03-02 21:11:34,109 - Baseline_ASTGCN_Cloud - INFO - Starting training...
+2026-03-02 21:11:34,109 - root - INFO - 
+2026-03-02 21:11:34,109 - root - INFO - [96m============================================================[0m
+2026-03-02 21:11:34,110 - root - INFO - [1mStarting training: ASTGCN on Cloud[0m
+2026-03-02 21:11:34,110 - root - INFO - [96m  Total epochs: 100[0m
+2026-03-02 21:11:34,110 - root - INFO -   Device: cuda:0
+2026-03-02 21:11:34,111 - root - INFO -   Batch size: 16
+2026-03-02 21:11:34,111 - root - INFO -   Gradient accumulation steps: 4
+2026-03-02 21:11:34,111 - root - INFO -   Effective batch size: 64
+2026-03-02 21:11:34,111 - root - INFO - [96m============================================================[0m
+2026-03-02 21:11:54,046 - root - INFO - 
+2026-03-02 21:11:54,046 - root - INFO - [96m============================================================[0m
+2026-03-02 21:11:54,046 - root - INFO - [1mEpoch 1/100[0m
+2026-03-02 21:11:54,046 - root - INFO - [96m============================================================[0m
+2026-03-02 21:11:54,046 - root - INFO -   Train Loss:      0.2229
+2026-03-02 21:11:54,046 - root - INFO -   Validation Loss: 0.1750
+2026-03-02 21:11:54,046 - root - INFO - [93m  Val MAE   :       0.3398[0m
+2026-03-02 21:11:54,046 - root - INFO - [93m  Val RMSE  :       0.4181[0m
+2026-03-02 21:11:54,051 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:11:54,051 - root - INFO -   Elapsed Time:    0.3 minutes
+2026-03-02 21:11:54,114 - root - INFO - Saved model at 0
+2026-03-02 21:11:54,114 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.1750 (prev: inf)[0m
+2026-03-02 21:11:54,114 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:13,681 - root - INFO - 
+2026-03-02 21:12:13,681 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:13,681 - root - INFO - [1mEpoch 2/100[0m
+2026-03-02 21:12:13,681 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:13,681 - root - INFO -   Train Loss:      0.1421
+2026-03-02 21:12:13,681 - root - INFO -   Validation Loss: 0.1339
+2026-03-02 21:12:13,681 - root - INFO - [93m  Val MAE   :       0.3091[0m
+2026-03-02 21:12:13,684 - root - INFO - [93m  Val RMSE  :       0.3660[0m
+2026-03-02 21:12:13,684 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:12:13,684 - root - INFO -   Elapsed Time:    0.7 minutes
+2026-03-02 21:12:13,733 - root - INFO - Saved model at 1
+2026-03-02 21:12:13,733 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.1339 (prev: 0.1750)[0m
+2026-03-02 21:12:13,733 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:32,850 - root - INFO - 
+2026-03-02 21:12:32,850 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:32,850 - root - INFO - [1mEpoch 3/100[0m
+2026-03-02 21:12:32,850 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:32,850 - root - INFO -   Train Loss:      0.1218
+2026-03-02 21:12:32,850 - root - INFO -   Validation Loss: 0.1191
+2026-03-02 21:12:32,850 - root - INFO - [93m  Val MAE   :       0.2975[0m
+2026-03-02 21:12:32,850 - root - INFO - [93m  Val RMSE  :       0.3449[0m
+2026-03-02 21:12:32,850 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:12:32,850 - root - INFO -   Elapsed Time:    1.0 minutes
+2026-03-02 21:12:32,905 - root - INFO - Saved model at 2
+2026-03-02 21:12:32,905 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.1191 (prev: 0.1339)[0m
+2026-03-02 21:12:32,905 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:53,533 - root - INFO - 
+2026-03-02 21:12:53,533 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:53,533 - root - INFO - [1mEpoch 4/100[0m
+2026-03-02 21:12:53,538 - root - INFO - [96m============================================================[0m
+2026-03-02 21:12:53,538 - root - INFO -   Train Loss:      0.1117
+2026-03-02 21:12:53,538 - root - INFO -   Validation Loss: 0.1103
+2026-03-02 21:12:53,538 - root - INFO - [93m  Val MAE   :       0.2856[0m
+2026-03-02 21:12:53,538 - root - INFO - [93m  Val RMSE  :       0.3321[0m
+2026-03-02 21:12:53,538 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:12:53,538 - root - INFO -   Elapsed Time:    1.3 minutes
+2026-03-02 21:12:53,581 - root - INFO - Saved model at 3
+2026-03-02 21:12:53,581 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.1103 (prev: 0.1191)[0m
+2026-03-02 21:12:53,581 - root - INFO - [96m============================================================[0m
+2026-03-02 21:13:19,680 - root - INFO - 
+2026-03-02 21:13:19,680 - root - INFO - [96m============================================================[0m
+2026-03-02 21:13:19,685 - root - INFO - [1mEpoch 5/100[0m
+2026-03-02 21:13:19,685 - root - INFO - [96m============================================================[0m
+2026-03-02 21:13:19,691 - root - INFO -   Train Loss:      0.1031
+2026-03-02 21:13:19,691 - root - INFO -   Validation Loss: 0.1031
+2026-03-02 21:13:19,691 - root - INFO - [93m  Val MAE   :       0.2740[0m
+2026-03-02 21:13:19,691 - root - INFO - [93m  Val RMSE  :       0.3210[0m
+2026-03-02 21:13:19,696 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:13:19,707 - root - INFO -   Elapsed Time:    1.8 minutes
+2026-03-02 21:13:19,966 - root - INFO - Saved model at 4
+2026-03-02 21:13:19,966 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.1031 (prev: 0.1103)[0m
+2026-03-02 21:13:19,966 - root - INFO - [96m============================================================[0m
+2026-03-02 21:13:52,830 - root - INFO - 
+2026-03-02 21:13:52,830 - root - INFO - [96m============================================================[0m
+2026-03-02 21:13:52,830 - root - INFO - [1mEpoch 6/100[0m
+2026-03-02 21:13:52,830 - root - INFO - [96m============================================================[0m
+2026-03-02 21:13:52,830 - root - INFO -   Train Loss:      0.0957
+2026-03-02 21:13:52,830 - root - INFO -   Validation Loss: 0.0962
+2026-03-02 21:13:52,830 - root - INFO - [93m  Val MAE   :       0.2626[0m
+2026-03-02 21:13:52,830 - root - INFO - [93m  Val RMSE  :       0.3101[0m
+2026-03-02 21:13:52,830 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:13:52,830 - root - INFO -   Elapsed Time:    2.3 minutes
+2026-03-02 21:13:52,880 - root - INFO - Saved model at 5
+2026-03-02 21:13:52,880 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0962 (prev: 0.1031)[0m
+2026-03-02 21:13:52,880 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:11,989 - root - INFO - 
+2026-03-02 21:14:11,989 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:11,989 - root - INFO - [1mEpoch 7/100[0m
+2026-03-02 21:14:11,989 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:11,989 - root - INFO -   Train Loss:      0.0895
+2026-03-02 21:14:11,989 - root - INFO -   Validation Loss: 0.0903
+2026-03-02 21:14:11,989 - root - INFO - [93m  Val MAE   :       0.2520[0m
+2026-03-02 21:14:11,989 - root - INFO - [93m  Val RMSE  :       0.3005[0m
+2026-03-02 21:14:11,989 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:14:11,989 - root - INFO -   Elapsed Time:    2.6 minutes
+2026-03-02 21:14:12,032 - root - INFO - Saved model at 6
+2026-03-02 21:14:12,032 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0903 (prev: 0.0962)[0m
+2026-03-02 21:14:12,032 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:31,922 - root - INFO - 
+2026-03-02 21:14:31,922 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:31,922 - root - INFO - [1mEpoch 8/100[0m
+2026-03-02 21:14:31,922 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:31,922 - root - INFO -   Train Loss:      0.0845
+2026-03-02 21:14:31,922 - root - INFO -   Validation Loss: 0.0856
+2026-03-02 21:14:31,922 - root - INFO - [93m  Val MAE   :       0.2426[0m
+2026-03-02 21:14:31,922 - root - INFO - [93m  Val RMSE  :       0.2925[0m
+2026-03-02 21:14:31,922 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:14:31,922 - root - INFO -   Elapsed Time:    3.0 minutes
+2026-03-02 21:14:31,969 - root - INFO - Saved model at 7
+2026-03-02 21:14:31,969 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0856 (prev: 0.0903)[0m
+2026-03-02 21:14:31,969 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:51,536 - root - INFO - 
+2026-03-02 21:14:51,536 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:51,536 - root - INFO - [1mEpoch 9/100[0m
+2026-03-02 21:14:51,536 - root - INFO - [96m============================================================[0m
+2026-03-02 21:14:51,536 - root - INFO -   Train Loss:      0.0807
+2026-03-02 21:14:51,536 - root - INFO -   Validation Loss: 0.0819
+2026-03-02 21:14:51,536 - root - INFO - [93m  Val MAE   :       0.2349[0m
+2026-03-02 21:14:51,536 - root - INFO - [93m  Val RMSE  :       0.2861[0m
+2026-03-02 21:14:51,536 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:14:51,536 - root - INFO -   Elapsed Time:    3.3 minutes
+2026-03-02 21:14:51,583 - root - INFO - Saved model at 8
+2026-03-02 21:14:51,583 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0819 (prev: 0.0856)[0m
+2026-03-02 21:14:51,583 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:10,694 - root - INFO - 
+2026-03-02 21:15:10,694 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:10,694 - root - INFO - [1mEpoch 10/100[0m
+2026-03-02 21:15:10,694 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:10,694 - root - INFO -   Train Loss:      0.0779
+2026-03-02 21:15:10,694 - root - INFO -   Validation Loss: 0.0792
+2026-03-02 21:15:10,695 - root - INFO - [93m  Val MAE   :       0.2289[0m
+2026-03-02 21:15:10,695 - root - INFO - [93m  Val RMSE  :       0.2813[0m
+2026-03-02 21:15:10,695 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:15:10,695 - root - INFO -   Elapsed Time:    3.6 minutes
+2026-03-02 21:15:10,751 - root - INFO - Saved model at 9
+2026-03-02 21:15:10,755 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0792 (prev: 0.0819)[0m
+2026-03-02 21:15:10,755 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:30,530 - root - INFO - 
+2026-03-02 21:15:30,535 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:30,535 - root - INFO - [1mEpoch 11/100[0m
+2026-03-02 21:15:30,535 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:30,535 - root - INFO -   Train Loss:      0.0757
+2026-03-02 21:15:30,536 - root - INFO -   Validation Loss: 0.0770
+2026-03-02 21:15:30,536 - root - INFO - [93m  Val MAE   :       0.2238[0m
+2026-03-02 21:15:30,536 - root - INFO - [93m  Val RMSE  :       0.2774[0m
+2026-03-02 21:15:30,536 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:15:30,536 - root - INFO -   Elapsed Time:    3.9 minutes
+2026-03-02 21:15:30,596 - root - INFO - Saved model at 10
+2026-03-02 21:15:30,596 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0770 (prev: 0.0792)[0m
+2026-03-02 21:15:30,596 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:50,105 - root - INFO - 
+2026-03-02 21:15:50,105 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:50,105 - root - INFO - [1mEpoch 12/100[0m
+2026-03-02 21:15:50,105 - root - INFO - [96m============================================================[0m
+2026-03-02 21:15:50,105 - root - INFO -   Train Loss:      0.0740
+2026-03-02 21:15:50,105 - root - INFO -   Validation Loss: 0.0752
+2026-03-02 21:15:50,105 - root - INFO - [93m  Val MAE   :       0.2201[0m
+2026-03-02 21:15:50,105 - root - INFO - [93m  Val RMSE  :       0.2743[0m
+2026-03-02 21:15:50,105 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:15:50,105 - root - INFO -   Elapsed Time:    4.3 minutes
+2026-03-02 21:15:50,166 - root - INFO - Saved model at 11
+2026-03-02 21:15:50,166 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0752 (prev: 0.0770)[0m
+2026-03-02 21:15:50,166 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:09,641 - root - INFO - 
+2026-03-02 21:16:09,641 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:09,641 - root - INFO - [1mEpoch 13/100[0m
+2026-03-02 21:16:09,641 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:09,641 - root - INFO -   Train Loss:      0.0727
+2026-03-02 21:16:09,641 - root - INFO -   Validation Loss: 0.0739
+2026-03-02 21:16:09,641 - root - INFO - [93m  Val MAE   :       0.2170[0m
+2026-03-02 21:16:09,641 - root - INFO - [93m  Val RMSE  :       0.2718[0m
+2026-03-02 21:16:09,641 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:16:09,641 - root - INFO -   Elapsed Time:    4.6 minutes
+2026-03-02 21:16:09,701 - root - INFO - Saved model at 12
+2026-03-02 21:16:09,701 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0739 (prev: 0.0752)[0m
+2026-03-02 21:16:09,701 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:29,389 - root - INFO - 
+2026-03-02 21:16:29,390 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:29,390 - root - INFO - [1mEpoch 14/100[0m
+2026-03-02 21:16:29,390 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:29,390 - root - INFO -   Train Loss:      0.0716
+2026-03-02 21:16:29,390 - root - INFO -   Validation Loss: 0.0728
+2026-03-02 21:16:29,390 - root - INFO - [93m  Val MAE   :       0.2144[0m
+2026-03-02 21:16:29,390 - root - INFO - [93m  Val RMSE  :       0.2698[0m
+2026-03-02 21:16:29,390 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:16:29,390 - root - INFO -   Elapsed Time:    4.9 minutes
+2026-03-02 21:16:29,447 - root - INFO - Saved model at 13
+2026-03-02 21:16:29,447 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0728 (prev: 0.0739)[0m
+2026-03-02 21:16:29,447 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:48,986 - root - INFO - 
+2026-03-02 21:16:48,986 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:48,986 - root - INFO - [1mEpoch 15/100[0m
+2026-03-02 21:16:48,986 - root - INFO - [96m============================================================[0m
+2026-03-02 21:16:48,986 - root - INFO -   Train Loss:      0.0707
+2026-03-02 21:16:48,986 - root - INFO -   Validation Loss: 0.0718
+2026-03-02 21:16:48,986 - root - INFO - [93m  Val MAE   :       0.2123[0m
+2026-03-02 21:16:48,986 - root - INFO - [93m  Val RMSE  :       0.2680[0m
+2026-03-02 21:16:48,986 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:16:48,986 - root - INFO -   Elapsed Time:    5.2 minutes
+2026-03-02 21:16:49,043 - root - INFO - Saved model at 14
+2026-03-02 21:16:49,043 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0718 (prev: 0.0728)[0m
+2026-03-02 21:16:49,043 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:08,243 - root - INFO - 
+2026-03-02 21:17:08,243 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:08,243 - root - INFO - [1mEpoch 16/100[0m
+2026-03-02 21:17:08,243 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:08,243 - root - INFO -   Train Loss:      0.0700
+2026-03-02 21:17:08,243 - root - INFO -   Validation Loss: 0.0710
+2026-03-02 21:17:08,243 - root - INFO - [93m  Val MAE   :       0.2105[0m
+2026-03-02 21:17:08,243 - root - INFO - [93m  Val RMSE  :       0.2665[0m
+2026-03-02 21:17:08,243 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:17:08,243 - root - INFO -   Elapsed Time:    5.6 minutes
+2026-03-02 21:17:08,288 - root - INFO - Saved model at 15
+2026-03-02 21:17:08,288 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0710 (prev: 0.0718)[0m
+2026-03-02 21:17:08,288 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:28,713 - root - INFO - 
+2026-03-02 21:17:28,713 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:28,713 - root - INFO - [1mEpoch 17/100[0m
+2026-03-02 21:17:28,713 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:28,713 - root - INFO -   Train Loss:      0.0693
+2026-03-02 21:17:28,713 - root - INFO -   Validation Loss: 0.0703
+2026-03-02 21:17:28,713 - root - INFO - [93m  Val MAE   :       0.2088[0m
+2026-03-02 21:17:28,713 - root - INFO - [93m  Val RMSE  :       0.2652[0m
+2026-03-02 21:17:28,713 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:17:28,713 - root - INFO -   Elapsed Time:    5.9 minutes
+2026-03-02 21:17:28,757 - root - INFO - Saved model at 16
+2026-03-02 21:17:28,757 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0703 (prev: 0.0710)[0m
+2026-03-02 21:17:28,757 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:48,433 - root - INFO - 
+2026-03-02 21:17:48,433 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:48,433 - root - INFO - [1mEpoch 18/100[0m
+2026-03-02 21:17:48,433 - root - INFO - [96m============================================================[0m
+2026-03-02 21:17:48,433 - root - INFO -   Train Loss:      0.0687
+2026-03-02 21:17:48,433 - root - INFO -   Validation Loss: 0.0697
+2026-03-02 21:17:48,433 - root - INFO - [93m  Val MAE   :       0.2070[0m
+2026-03-02 21:17:48,433 - root - INFO - [93m  Val RMSE  :       0.2640[0m
+2026-03-02 21:17:48,433 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:17:48,433 - root - INFO -   Elapsed Time:    6.2 minutes
+2026-03-02 21:17:48,475 - root - INFO - Saved model at 17
+2026-03-02 21:17:48,475 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0697 (prev: 0.0703)[0m
+2026-03-02 21:17:48,480 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:08,090 - root - INFO - 
+2026-03-02 21:18:08,091 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:08,091 - root - INFO - [1mEpoch 19/100[0m
+2026-03-02 21:18:08,091 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:08,091 - root - INFO -   Train Loss:      0.0681
+2026-03-02 21:18:08,091 - root - INFO -   Validation Loss: 0.0691
+2026-03-02 21:18:08,091 - root - INFO - [93m  Val MAE   :       0.2061[0m
+2026-03-02 21:18:08,091 - root - INFO - [93m  Val RMSE  :       0.2629[0m
+2026-03-02 21:18:08,091 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:18:08,091 - root - INFO -   Elapsed Time:    6.6 minutes
+2026-03-02 21:18:08,138 - root - INFO - Saved model at 18
+2026-03-02 21:18:08,138 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0691 (prev: 0.0697)[0m
+2026-03-02 21:18:08,138 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:28,350 - root - INFO - 
+2026-03-02 21:18:28,352 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:28,352 - root - INFO - [1mEpoch 20/100[0m
+2026-03-02 21:18:28,352 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:28,352 - root - INFO -   Train Loss:      0.0676
+2026-03-02 21:18:28,352 - root - INFO -   Validation Loss: 0.0687
+2026-03-02 21:18:28,352 - root - INFO - [93m  Val MAE   :       0.2049[0m
+2026-03-02 21:18:28,352 - root - INFO - [93m  Val RMSE  :       0.2619[0m
+2026-03-02 21:18:28,352 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:18:28,352 - root - INFO -   Elapsed Time:    6.9 minutes
+2026-03-02 21:18:28,401 - root - INFO - Saved model at 19
+2026-03-02 21:18:28,401 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0687 (prev: 0.0691)[0m
+2026-03-02 21:18:28,401 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:48,323 - root - INFO - 
+2026-03-02 21:18:48,323 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:48,323 - root - INFO - [1mEpoch 21/100[0m
+2026-03-02 21:18:48,325 - root - INFO - [96m============================================================[0m
+2026-03-02 21:18:48,325 - root - INFO -   Train Loss:      0.0672
+2026-03-02 21:18:48,325 - root - INFO -   Validation Loss: 0.0682
+2026-03-02 21:18:48,325 - root - INFO - [93m  Val MAE   :       0.2036[0m
+2026-03-02 21:18:48,325 - root - INFO - [93m  Val RMSE  :       0.2611[0m
+2026-03-02 21:18:48,325 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:18:48,325 - root - INFO -   Elapsed Time:    7.2 minutes
+2026-03-02 21:18:48,373 - root - INFO - Saved model at 20
+2026-03-02 21:18:48,373 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0682 (prev: 0.0687)[0m
+2026-03-02 21:18:48,373 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:08,685 - root - INFO - 
+2026-03-02 21:19:08,685 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:08,685 - root - INFO - [1mEpoch 22/100[0m
+2026-03-02 21:19:08,685 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:08,685 - root - INFO -   Train Loss:      0.0667
+2026-03-02 21:19:08,685 - root - INFO -   Validation Loss: 0.0677
+2026-03-02 21:19:08,685 - root - INFO - [93m  Val MAE   :       0.2026[0m
+2026-03-02 21:19:08,685 - root - INFO - [93m  Val RMSE  :       0.2602[0m
+2026-03-02 21:19:08,685 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:19:08,685 - root - INFO -   Elapsed Time:    7.6 minutes
+2026-03-02 21:19:08,725 - root - INFO - Saved model at 21
+2026-03-02 21:19:08,731 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0677 (prev: 0.0682)[0m
+2026-03-02 21:19:08,731 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:29,433 - root - INFO - 
+2026-03-02 21:19:29,438 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:29,438 - root - INFO - [1mEpoch 23/100[0m
+2026-03-02 21:19:29,438 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:29,438 - root - INFO -   Train Loss:      0.0663
+2026-03-02 21:19:29,438 - root - INFO -   Validation Loss: 0.0673
+2026-03-02 21:19:29,438 - root - INFO - [93m  Val MAE   :       0.2019[0m
+2026-03-02 21:19:29,438 - root - INFO - [93m  Val RMSE  :       0.2594[0m
+2026-03-02 21:19:29,438 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:19:29,438 - root - INFO -   Elapsed Time:    7.9 minutes
+2026-03-02 21:19:29,483 - root - INFO - Saved model at 22
+2026-03-02 21:19:29,483 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0673 (prev: 0.0677)[0m
+2026-03-02 21:19:29,483 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:49,228 - root - INFO - 
+2026-03-02 21:19:49,228 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:49,228 - root - INFO - [1mEpoch 24/100[0m
+2026-03-02 21:19:49,228 - root - INFO - [96m============================================================[0m
+2026-03-02 21:19:49,228 - root - INFO -   Train Loss:      0.0659
+2026-03-02 21:19:49,228 - root - INFO -   Validation Loss: 0.0669
+2026-03-02 21:19:49,228 - root - INFO - [93m  Val MAE   :       0.2006[0m
+2026-03-02 21:19:49,228 - root - INFO - [93m  Val RMSE  :       0.2587[0m
+2026-03-02 21:19:49,228 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:19:49,228 - root - INFO -   Elapsed Time:    8.3 minutes
+2026-03-02 21:19:49,274 - root - INFO - Saved model at 23
+2026-03-02 21:19:49,274 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0669 (prev: 0.0673)[0m
+2026-03-02 21:19:49,274 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:09,323 - root - INFO - 
+2026-03-02 21:20:09,325 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:09,325 - root - INFO - [1mEpoch 25/100[0m
+2026-03-02 21:20:09,325 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:09,325 - root - INFO -   Train Loss:      0.0656
+2026-03-02 21:20:09,325 - root - INFO -   Validation Loss: 0.0665
+2026-03-02 21:20:09,325 - root - INFO - [93m  Val MAE   :       0.1999[0m
+2026-03-02 21:20:09,325 - root - INFO - [93m  Val RMSE  :       0.2580[0m
+2026-03-02 21:20:09,325 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:20:09,325 - root - INFO -   Elapsed Time:    8.6 minutes
+2026-03-02 21:20:09,369 - root - INFO - Saved model at 24
+2026-03-02 21:20:09,370 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0665 (prev: 0.0669)[0m
+2026-03-02 21:20:09,370 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:28,486 - root - INFO - 
+2026-03-02 21:20:28,486 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:28,486 - root - INFO - [1mEpoch 26/100[0m
+2026-03-02 21:20:28,486 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:28,486 - root - INFO -   Train Loss:      0.0652
+2026-03-02 21:20:28,486 - root - INFO -   Validation Loss: 0.0662
+2026-03-02 21:20:28,486 - root - INFO - [93m  Val MAE   :       0.1992[0m
+2026-03-02 21:20:28,486 - root - INFO - [93m  Val RMSE  :       0.2573[0m
+2026-03-02 21:20:28,486 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:20:28,486 - root - INFO -   Elapsed Time:    8.9 minutes
+2026-03-02 21:20:28,537 - root - INFO - Saved model at 25
+2026-03-02 21:20:28,537 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0662 (prev: 0.0665)[0m
+2026-03-02 21:20:28,537 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:48,289 - root - INFO - 
+2026-03-02 21:20:48,289 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:48,289 - root - INFO - [1mEpoch 27/100[0m
+2026-03-02 21:20:48,289 - root - INFO - [96m============================================================[0m
+2026-03-02 21:20:48,289 - root - INFO -   Train Loss:      0.0649
+2026-03-02 21:20:48,289 - root - INFO -   Validation Loss: 0.0658
+2026-03-02 21:20:48,289 - root - INFO - [93m  Val MAE   :       0.1978[0m
+2026-03-02 21:20:48,289 - root - INFO - [93m  Val RMSE  :       0.2567[0m
+2026-03-02 21:20:48,289 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:20:48,289 - root - INFO -   Elapsed Time:    9.2 minutes
+2026-03-02 21:20:48,341 - root - INFO - Saved model at 26
+2026-03-02 21:20:48,341 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0658 (prev: 0.0662)[0m
+2026-03-02 21:20:48,341 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:07,620 - root - INFO - 
+2026-03-02 21:21:07,620 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:07,620 - root - INFO - [1mEpoch 28/100[0m
+2026-03-02 21:21:07,620 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:07,620 - root - INFO -   Train Loss:      0.0646
+2026-03-02 21:21:07,620 - root - INFO -   Validation Loss: 0.0656
+2026-03-02 21:21:07,620 - root - INFO - [93m  Val MAE   :       0.1973[0m
+2026-03-02 21:21:07,625 - root - INFO - [93m  Val RMSE  :       0.2561[0m
+2026-03-02 21:21:07,625 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:21:07,625 - root - INFO -   Elapsed Time:    9.6 minutes
+2026-03-02 21:21:07,671 - root - INFO - Saved model at 27
+2026-03-02 21:21:07,671 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0656 (prev: 0.0658)[0m
+2026-03-02 21:21:07,672 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:28,148 - root - INFO - 
+2026-03-02 21:21:28,148 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:28,148 - root - INFO - [1mEpoch 29/100[0m
+2026-03-02 21:21:28,148 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:28,148 - root - INFO -   Train Loss:      0.0643
+2026-03-02 21:21:28,148 - root - INFO -   Validation Loss: 0.0653
+2026-03-02 21:21:28,148 - root - INFO - [93m  Val MAE   :       0.1968[0m
+2026-03-02 21:21:28,148 - root - INFO - [93m  Val RMSE  :       0.2555[0m
+2026-03-02 21:21:28,148 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:21:28,148 - root - INFO -   Elapsed Time:    9.9 minutes
+2026-03-02 21:21:28,198 - root - INFO - Saved model at 28
+2026-03-02 21:21:28,203 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0653 (prev: 0.0656)[0m
+2026-03-02 21:21:28,203 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:55,230 - root - INFO - 
+2026-03-02 21:21:55,235 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:55,235 - root - INFO - [1mEpoch 30/100[0m
+2026-03-02 21:21:55,235 - root - INFO - [96m============================================================[0m
+2026-03-02 21:21:55,240 - root - INFO -   Train Loss:      0.0641
+2026-03-02 21:21:55,245 - root - INFO -   Validation Loss: 0.0650
+2026-03-02 21:21:55,251 - root - INFO - [93m  Val MAE   :       0.1959[0m
+2026-03-02 21:21:55,251 - root - INFO - [93m  Val RMSE  :       0.2550[0m
+2026-03-02 21:21:55,256 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:21:55,256 - root - INFO -   Elapsed Time:    10.4 minutes
+2026-03-02 21:21:55,477 - root - INFO - Saved model at 29
+2026-03-02 21:21:55,477 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0650 (prev: 0.0653)[0m
+2026-03-02 21:21:55,477 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:17,055 - root - INFO - 
+2026-03-02 21:22:17,055 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:17,055 - root - INFO - [1mEpoch 31/100[0m
+2026-03-02 21:22:17,055 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:17,055 - root - INFO -   Train Loss:      0.0638
+2026-03-02 21:22:17,055 - root - INFO -   Validation Loss: 0.0647
+2026-03-02 21:22:17,055 - root - INFO - [93m  Val MAE   :       0.1957[0m
+2026-03-02 21:22:17,055 - root - INFO - [93m  Val RMSE  :       0.2544[0m
+2026-03-02 21:22:17,055 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:22:17,055 - root - INFO -   Elapsed Time:    10.7 minutes
+2026-03-02 21:22:17,109 - root - INFO - Saved model at 30
+2026-03-02 21:22:17,109 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0647 (prev: 0.0650)[0m
+2026-03-02 21:22:17,109 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:36,596 - root - INFO - 
+2026-03-02 21:22:36,596 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:36,596 - root - INFO - [1mEpoch 32/100[0m
+2026-03-02 21:22:36,596 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:36,596 - root - INFO -   Train Loss:      0.0635
+2026-03-02 21:22:36,596 - root - INFO -   Validation Loss: 0.0644
+2026-03-02 21:22:36,596 - root - INFO - [93m  Val MAE   :       0.1948[0m
+2026-03-02 21:22:36,596 - root - INFO - [93m  Val RMSE  :       0.2539[0m
+2026-03-02 21:22:36,601 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:22:36,601 - root - INFO -   Elapsed Time:    11.0 minutes
+2026-03-02 21:22:36,652 - root - INFO - Saved model at 31
+2026-03-02 21:22:36,652 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0644 (prev: 0.0647)[0m
+2026-03-02 21:22:36,652 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:57,702 - root - INFO - 
+2026-03-02 21:22:57,702 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:57,702 - root - INFO - [1mEpoch 33/100[0m
+2026-03-02 21:22:57,702 - root - INFO - [96m============================================================[0m
+2026-03-02 21:22:57,702 - root - INFO -   Train Loss:      0.0633
+2026-03-02 21:22:57,702 - root - INFO -   Validation Loss: 0.0643
+2026-03-02 21:22:57,702 - root - INFO - [93m  Val MAE   :       0.1943[0m
+2026-03-02 21:22:57,702 - root - INFO - [93m  Val RMSE  :       0.2534[0m
+2026-03-02 21:22:57,702 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:22:57,702 - root - INFO -   Elapsed Time:    11.4 minutes
+2026-03-02 21:22:57,753 - root - INFO - Saved model at 32
+2026-03-02 21:22:57,753 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0643 (prev: 0.0644)[0m
+2026-03-02 21:22:57,753 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:17,658 - root - INFO - 
+2026-03-02 21:23:17,663 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:17,663 - root - INFO - [1mEpoch 34/100[0m
+2026-03-02 21:23:17,663 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:17,663 - root - INFO -   Train Loss:      0.0631
+2026-03-02 21:23:17,663 - root - INFO -   Validation Loss: 0.0640
+2026-03-02 21:23:17,663 - root - INFO - [93m  Val MAE   :       0.1937[0m
+2026-03-02 21:23:17,663 - root - INFO - [93m  Val RMSE  :       0.2530[0m
+2026-03-02 21:23:17,663 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:23:17,663 - root - INFO -   Elapsed Time:    11.7 minutes
+2026-03-02 21:23:17,726 - root - INFO - Saved model at 33
+2026-03-02 21:23:17,726 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0640 (prev: 0.0643)[0m
+2026-03-02 21:23:17,726 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:38,305 - root - INFO - 
+2026-03-02 21:23:38,305 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:38,305 - root - INFO - [1mEpoch 35/100[0m
+2026-03-02 21:23:38,305 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:38,305 - root - INFO -   Train Loss:      0.0629
+2026-03-02 21:23:38,305 - root - INFO -   Validation Loss: 0.0637
+2026-03-02 21:23:38,305 - root - INFO - [93m  Val MAE   :       0.1930[0m
+2026-03-02 21:23:38,305 - root - INFO - [93m  Val RMSE  :       0.2525[0m
+2026-03-02 21:23:38,305 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:23:38,305 - root - INFO -   Elapsed Time:    12.1 minutes
+2026-03-02 21:23:38,352 - root - INFO - Saved model at 34
+2026-03-02 21:23:38,352 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0637 (prev: 0.0640)[0m
+2026-03-02 21:23:38,352 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:57,873 - root - INFO - 
+2026-03-02 21:23:57,873 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:57,873 - root - INFO - [1mEpoch 36/100[0m
+2026-03-02 21:23:57,873 - root - INFO - [96m============================================================[0m
+2026-03-02 21:23:57,873 - root - INFO -   Train Loss:      0.0627
+2026-03-02 21:23:57,873 - root - INFO -   Validation Loss: 0.0635
+2026-03-02 21:23:57,873 - root - INFO - [93m  Val MAE   :       0.1926[0m
+2026-03-02 21:23:57,873 - root - INFO - [93m  Val RMSE  :       0.2521[0m
+2026-03-02 21:23:57,873 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:23:57,873 - root - INFO -   Elapsed Time:    12.4 minutes
+2026-03-02 21:23:57,919 - root - INFO - Saved model at 35
+2026-03-02 21:23:57,919 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0635 (prev: 0.0637)[0m
+2026-03-02 21:23:57,924 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:17,268 - root - INFO - 
+2026-03-02 21:24:17,268 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:17,268 - root - INFO - [1mEpoch 37/100[0m
+2026-03-02 21:24:17,268 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:17,268 - root - INFO -   Train Loss:      0.0625
+2026-03-02 21:24:17,268 - root - INFO -   Validation Loss: 0.0634
+2026-03-02 21:24:17,268 - root - INFO - [93m  Val MAE   :       0.1920[0m
+2026-03-02 21:24:17,268 - root - INFO - [93m  Val RMSE  :       0.2517[0m
+2026-03-02 21:24:17,268 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:24:17,268 - root - INFO -   Elapsed Time:    12.7 minutes
+2026-03-02 21:24:17,327 - root - INFO - Saved model at 36
+2026-03-02 21:24:17,327 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0634 (prev: 0.0635)[0m
+2026-03-02 21:24:17,327 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:37,337 - root - INFO - 
+2026-03-02 21:24:37,337 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:37,338 - root - INFO - [1mEpoch 38/100[0m
+2026-03-02 21:24:37,338 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:37,338 - root - INFO -   Train Loss:      0.0623
+2026-03-02 21:24:37,338 - root - INFO -   Validation Loss: 0.0631
+2026-03-02 21:24:37,338 - root - INFO - [93m  Val MAE   :       0.1919[0m
+2026-03-02 21:24:37,338 - root - INFO - [93m  Val RMSE  :       0.2512[0m
+2026-03-02 21:24:37,338 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:24:37,338 - root - INFO -   Elapsed Time:    13.1 minutes
+2026-03-02 21:24:37,393 - root - INFO - Saved model at 37
+2026-03-02 21:24:37,395 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0631 (prev: 0.0634)[0m
+2026-03-02 21:24:37,395 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:57,892 - root - INFO - 
+2026-03-02 21:24:57,897 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:57,897 - root - INFO - [1mEpoch 39/100[0m
+2026-03-02 21:24:57,897 - root - INFO - [96m============================================================[0m
+2026-03-02 21:24:57,897 - root - INFO -   Train Loss:      0.0621
+2026-03-02 21:24:57,897 - root - INFO -   Validation Loss: 0.0630
+2026-03-02 21:24:57,897 - root - INFO - [93m  Val MAE   :       0.1910[0m
+2026-03-02 21:24:57,897 - root - INFO - [93m  Val RMSE  :       0.2510[0m
+2026-03-02 21:24:57,897 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:24:57,897 - root - INFO -   Elapsed Time:    13.4 minutes
+2026-03-02 21:24:57,946 - root - INFO - Saved model at 38
+2026-03-02 21:24:57,946 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0630 (prev: 0.0631)[0m
+2026-03-02 21:24:57,946 - root - INFO - [96m============================================================[0m
+2026-03-02 21:25:19,118 - root - INFO - 
+2026-03-02 21:25:19,118 - root - INFO - [96m============================================================[0m
+2026-03-02 21:25:19,118 - root - INFO - [1mEpoch 40/100[0m
+2026-03-02 21:25:19,121 - root - INFO - [96m============================================================[0m
+2026-03-02 21:25:19,121 - root - INFO -   Train Loss:      0.0619
+2026-03-02 21:25:19,121 - root - INFO -   Validation Loss: 0.0628
+2026-03-02 21:25:19,121 - root - INFO - [93m  Val MAE   :       0.1908[0m
+2026-03-02 21:25:19,121 - root - INFO - [93m  Val RMSE  :       0.2505[0m
+2026-03-02 21:25:19,121 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:25:19,121 - root - INFO -   Elapsed Time:    13.8 minutes
+2026-03-02 21:25:19,181 - root - INFO - Saved model at 39
+2026-03-02 21:25:19,181 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0628 (prev: 0.0630)[0m
+2026-03-02 21:25:19,181 - root - INFO - [96m============================================================[0m
+2026-03-02 21:25:46,980 - root - INFO - 
+2026-03-02 21:25:46,986 - root - INFO - [96m============================================================[0m
+2026-03-02 21:25:46,986 - root - INFO - [1mEpoch 41/100[0m
+2026-03-02 21:25:46,986 - root - INFO - [96m============================================================[0m
+2026-03-02 21:25:46,991 - root - INFO -   Train Loss:      0.0618
+2026-03-02 21:25:46,996 - root - INFO -   Validation Loss: 0.0626
+2026-03-02 21:25:46,996 - root - INFO - [93m  Val MAE   :       0.1902[0m
+2026-03-02 21:25:46,996 - root - INFO - [93m  Val RMSE  :       0.2502[0m
+2026-03-02 21:25:46,996 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:25:47,001 - root - INFO -   Elapsed Time:    14.2 minutes
+2026-03-02 21:25:47,215 - root - INFO - Saved model at 40
+2026-03-02 21:25:47,215 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0626 (prev: 0.0628)[0m
+2026-03-02 21:25:47,215 - root - INFO - [96m============================================================[0m
+2026-03-02 21:26:20,402 - root - INFO - 
+2026-03-02 21:26:20,402 - root - INFO - [96m============================================================[0m
+2026-03-02 21:26:20,407 - root - INFO - [1mEpoch 42/100[0m
+2026-03-02 21:26:20,407 - root - INFO - [96m============================================================[0m
+2026-03-02 21:26:20,412 - root - INFO -   Train Loss:      0.0616
+2026-03-02 21:26:20,412 - root - INFO -   Validation Loss: 0.0625
+2026-03-02 21:26:20,412 - root - INFO - [93m  Val MAE   :       0.1899[0m
+2026-03-02 21:26:20,412 - root - INFO - [93m  Val RMSE  :       0.2499[0m
+2026-03-02 21:26:20,412 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:26:20,418 - root - INFO -   Elapsed Time:    14.8 minutes
+2026-03-02 21:26:20,647 - root - INFO - Saved model at 41
+2026-03-02 21:26:20,652 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0625 (prev: 0.0626)[0m
+2026-03-02 21:26:20,652 - root - INFO - [96m============================================================[0m
+2026-03-02 21:26:53,751 - root - INFO - 
+2026-03-02 21:26:53,757 - root - INFO - [96m============================================================[0m
+2026-03-02 21:26:53,757 - root - INFO - [1mEpoch 43/100[0m
+2026-03-02 21:26:53,757 - root - INFO - [96m============================================================[0m
+2026-03-02 21:26:53,757 - root - INFO -   Train Loss:      0.0615
+2026-03-02 21:26:53,762 - root - INFO -   Validation Loss: 0.0623
+2026-03-02 21:26:53,762 - root - INFO - [93m  Val MAE   :       0.1889[0m
+2026-03-02 21:26:53,762 - root - INFO - [93m  Val RMSE  :       0.2496[0m
+2026-03-02 21:26:53,762 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:26:53,767 - root - INFO -   Elapsed Time:    15.3 minutes
+2026-03-02 21:26:53,959 - root - INFO - Saved model at 42
+2026-03-02 21:26:53,959 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0623 (prev: 0.0625)[0m
+2026-03-02 21:26:53,959 - root - INFO - [96m============================================================[0m
+2026-03-02 21:27:27,430 - root - INFO - 
+2026-03-02 21:27:27,430 - root - INFO - [96m============================================================[0m
+2026-03-02 21:27:27,430 - root - INFO - [1mEpoch 44/100[0m
+2026-03-02 21:27:27,435 - root - INFO - [96m============================================================[0m
+2026-03-02 21:27:27,435 - root - INFO -   Train Loss:      0.0613
+2026-03-02 21:27:27,440 - root - INFO -   Validation Loss: 0.0621
+2026-03-02 21:27:27,440 - root - INFO - [93m  Val MAE   :       0.1892[0m
+2026-03-02 21:27:27,440 - root - INFO - [93m  Val RMSE  :       0.2493[0m
+2026-03-02 21:27:27,450 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:27:27,453 - root - INFO -   Elapsed Time:    15.9 minutes
+2026-03-02 21:27:27,656 - root - INFO - Saved model at 43
+2026-03-02 21:27:27,656 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0621 (prev: 0.0623)[0m
+2026-03-02 21:27:27,656 - root - INFO - [96m============================================================[0m
+2026-03-02 21:27:52,109 - root - INFO - 
+2026-03-02 21:27:52,109 - root - INFO - [96m============================================================[0m
+2026-03-02 21:27:52,110 - root - INFO - [1mEpoch 45/100[0m
+2026-03-02 21:27:52,110 - root - INFO - [96m============================================================[0m
+2026-03-02 21:27:52,110 - root - INFO -   Train Loss:      0.0612
+2026-03-02 21:27:52,110 - root - INFO -   Validation Loss: 0.0620
+2026-03-02 21:27:52,111 - root - INFO - [93m  Val MAE   :       0.1887[0m
+2026-03-02 21:27:52,111 - root - INFO - [93m  Val RMSE  :       0.2490[0m
+2026-03-02 21:27:52,111 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:27:52,111 - root - INFO -   Elapsed Time:    16.3 minutes
+2026-03-02 21:27:52,161 - root - INFO - Saved model at 44
+2026-03-02 21:27:52,161 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0620 (prev: 0.0621)[0m
+2026-03-02 21:27:52,161 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:11,908 - root - INFO - 
+2026-03-02 21:28:11,908 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:11,908 - root - INFO - [1mEpoch 46/100[0m
+2026-03-02 21:28:11,908 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:11,908 - root - INFO -   Train Loss:      0.0610
+2026-03-02 21:28:11,908 - root - INFO -   Validation Loss: 0.0618
+2026-03-02 21:28:11,908 - root - INFO - [93m  Val MAE   :       0.1885[0m
+2026-03-02 21:28:11,908 - root - INFO - [93m  Val RMSE  :       0.2487[0m
+2026-03-02 21:28:11,908 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:28:11,908 - root - INFO -   Elapsed Time:    16.6 minutes
+2026-03-02 21:28:11,959 - root - INFO - Saved model at 45
+2026-03-02 21:28:11,959 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0618 (prev: 0.0620)[0m
+2026-03-02 21:28:11,963 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:31,760 - root - INFO - 
+2026-03-02 21:28:31,760 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:31,760 - root - INFO - [1mEpoch 47/100[0m
+2026-03-02 21:28:31,760 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:31,760 - root - INFO -   Train Loss:      0.0609
+2026-03-02 21:28:31,760 - root - INFO -   Validation Loss: 0.0617
+2026-03-02 21:28:31,760 - root - INFO - [93m  Val MAE   :       0.1879[0m
+2026-03-02 21:28:31,760 - root - INFO - [93m  Val RMSE  :       0.2484[0m
+2026-03-02 21:28:31,760 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:28:31,760 - root - INFO -   Elapsed Time:    17.0 minutes
+2026-03-02 21:28:31,806 - root - INFO - Saved model at 46
+2026-03-02 21:28:31,806 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0617 (prev: 0.0618)[0m
+2026-03-02 21:28:31,810 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:51,229 - root - INFO - 
+2026-03-02 21:28:51,229 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:51,229 - root - INFO - [1mEpoch 48/100[0m
+2026-03-02 21:28:51,229 - root - INFO - [96m============================================================[0m
+2026-03-02 21:28:51,229 - root - INFO -   Train Loss:      0.0608
+2026-03-02 21:28:51,229 - root - INFO -   Validation Loss: 0.0615
+2026-03-02 21:28:51,229 - root - INFO - [93m  Val MAE   :       0.1878[0m
+2026-03-02 21:28:51,229 - root - INFO - [93m  Val RMSE  :       0.2482[0m
+2026-03-02 21:28:51,229 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:28:51,229 - root - INFO -   Elapsed Time:    17.3 minutes
+2026-03-02 21:28:51,271 - root - INFO - Saved model at 47
+2026-03-02 21:28:51,271 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0615 (prev: 0.0617)[0m
+2026-03-02 21:28:51,271 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:08,774 - root - INFO - 
+2026-03-02 21:29:08,774 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:08,774 - root - INFO - [1mEpoch 49/100[0m
+2026-03-02 21:29:08,774 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:08,774 - root - INFO -   Train Loss:      0.0607
+2026-03-02 21:29:08,774 - root - INFO -   Validation Loss: 0.0615
+2026-03-02 21:29:08,774 - root - INFO - [93m  Val MAE   :       0.1877[0m
+2026-03-02 21:29:08,774 - root - INFO - [93m  Val RMSE  :       0.2480[0m
+2026-03-02 21:29:08,774 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:29:08,774 - root - INFO -   Elapsed Time:    17.6 minutes
+2026-03-02 21:29:08,818 - root - INFO - Saved model at 48
+2026-03-02 21:29:08,818 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0615 (prev: 0.0615)[0m
+2026-03-02 21:29:08,818 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:26,317 - root - INFO - 
+2026-03-02 21:29:26,317 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:26,317 - root - INFO - [1mEpoch 50/100[0m
+2026-03-02 21:29:26,317 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:26,317 - root - INFO -   Train Loss:      0.0606
+2026-03-02 21:29:26,317 - root - INFO -   Validation Loss: 0.0614
+2026-03-02 21:29:26,317 - root - INFO - [93m  Val MAE   :       0.1870[0m
+2026-03-02 21:29:26,317 - root - INFO - [93m  Val RMSE  :       0.2477[0m
+2026-03-02 21:29:26,317 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:29:26,317 - root - INFO -   Elapsed Time:    17.9 minutes
+2026-03-02 21:29:26,358 - root - INFO - Saved model at 49
+2026-03-02 21:29:26,358 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0614 (prev: 0.0615)[0m
+2026-03-02 21:29:26,358 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:43,884 - root - INFO - 
+2026-03-02 21:29:43,884 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:43,884 - root - INFO - [1mEpoch 51/100[0m
+2026-03-02 21:29:43,884 - root - INFO - [96m============================================================[0m
+2026-03-02 21:29:43,884 - root - INFO -   Train Loss:      0.0605
+2026-03-02 21:29:43,884 - root - INFO -   Validation Loss: 0.0612
+2026-03-02 21:29:43,884 - root - INFO - [93m  Val MAE   :       0.1868[0m
+2026-03-02 21:29:43,884 - root - INFO - [93m  Val RMSE  :       0.2474[0m
+2026-03-02 21:29:43,884 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:29:43,884 - root - INFO -   Elapsed Time:    18.2 minutes
+2026-03-02 21:29:43,946 - root - INFO - Saved model at 50
+2026-03-02 21:29:43,946 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0612 (prev: 0.0614)[0m
+2026-03-02 21:29:43,946 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:01,470 - root - INFO - 
+2026-03-02 21:30:01,470 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:01,470 - root - INFO - [1mEpoch 52/100[0m
+2026-03-02 21:30:01,470 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:01,470 - root - INFO -   Train Loss:      0.0604
+2026-03-02 21:30:01,470 - root - INFO -   Validation Loss: 0.0611
+2026-03-02 21:30:01,470 - root - INFO - [93m  Val MAE   :       0.1864[0m
+2026-03-02 21:30:01,470 - root - INFO - [93m  Val RMSE  :       0.2472[0m
+2026-03-02 21:30:01,470 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:30:01,470 - root - INFO -   Elapsed Time:    18.5 minutes
+2026-03-02 21:30:01,510 - root - INFO - Saved model at 51
+2026-03-02 21:30:01,510 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0611 (prev: 0.0612)[0m
+2026-03-02 21:30:01,510 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:19,079 - root - INFO - 
+2026-03-02 21:30:19,079 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:19,079 - root - INFO - [1mEpoch 53/100[0m
+2026-03-02 21:30:19,079 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:19,079 - root - INFO -   Train Loss:      0.0603
+2026-03-02 21:30:19,079 - root - INFO -   Validation Loss: 0.0610
+2026-03-02 21:30:19,079 - root - INFO - [93m  Val MAE   :       0.1859[0m
+2026-03-02 21:30:19,079 - root - INFO - [93m  Val RMSE  :       0.2470[0m
+2026-03-02 21:30:19,079 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:30:19,079 - root - INFO -   Elapsed Time:    18.7 minutes
+2026-03-02 21:30:19,121 - root - INFO - Saved model at 52
+2026-03-02 21:30:19,121 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0610 (prev: 0.0611)[0m
+2026-03-02 21:30:19,121 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:36,711 - root - INFO - 
+2026-03-02 21:30:36,711 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:36,713 - root - INFO - [1mEpoch 54/100[0m
+2026-03-02 21:30:36,713 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:36,713 - root - INFO -   Train Loss:      0.0602
+2026-03-02 21:30:36,713 - root - INFO -   Validation Loss: 0.0609
+2026-03-02 21:30:36,713 - root - INFO - [93m  Val MAE   :       0.1859[0m
+2026-03-02 21:30:36,713 - root - INFO - [93m  Val RMSE  :       0.2468[0m
+2026-03-02 21:30:36,713 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:30:36,713 - root - INFO -   Elapsed Time:    19.0 minutes
+2026-03-02 21:30:36,753 - root - INFO - Saved model at 53
+2026-03-02 21:30:36,753 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0609 (prev: 0.0610)[0m
+2026-03-02 21:30:36,753 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:57,533 - root - INFO - 
+2026-03-02 21:30:57,534 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:57,534 - root - INFO - [1mEpoch 55/100[0m
+2026-03-02 21:30:57,534 - root - INFO - [96m============================================================[0m
+2026-03-02 21:30:57,534 - root - INFO -   Train Loss:      0.0601
+2026-03-02 21:30:57,534 - root - INFO -   Validation Loss: 0.0608
+2026-03-02 21:30:57,534 - root - INFO - [93m  Val MAE   :       0.1859[0m
+2026-03-02 21:30:57,534 - root - INFO - [93m  Val RMSE  :       0.2466[0m
+2026-03-02 21:30:57,534 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:30:57,534 - root - INFO -   Elapsed Time:    19.4 minutes
+2026-03-02 21:30:57,579 - root - INFO - Saved model at 54
+2026-03-02 21:30:57,580 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0608 (prev: 0.0609)[0m
+2026-03-02 21:30:57,580 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:18,108 - root - INFO - 
+2026-03-02 21:31:18,108 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:18,108 - root - INFO - [1mEpoch 56/100[0m
+2026-03-02 21:31:18,114 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:18,114 - root - INFO -   Train Loss:      0.0600
+2026-03-02 21:31:18,114 - root - INFO -   Validation Loss: 0.0607
+2026-03-02 21:31:18,114 - root - INFO - [93m  Val MAE   :       0.1855[0m
+2026-03-02 21:31:18,114 - root - INFO - [93m  Val RMSE  :       0.2464[0m
+2026-03-02 21:31:18,114 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:31:18,114 - root - INFO -   Elapsed Time:    19.7 minutes
+2026-03-02 21:31:18,167 - root - INFO - Saved model at 55
+2026-03-02 21:31:18,167 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0607 (prev: 0.0608)[0m
+2026-03-02 21:31:18,167 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:37,116 - root - INFO - 
+2026-03-02 21:31:37,116 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:37,116 - root - INFO - [1mEpoch 57/100[0m
+2026-03-02 21:31:37,116 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:37,116 - root - INFO -   Train Loss:      0.0599
+2026-03-02 21:31:37,116 - root - INFO -   Validation Loss: 0.0607
+2026-03-02 21:31:37,116 - root - INFO - [93m  Val MAE   :       0.1856[0m
+2026-03-02 21:31:37,116 - root - INFO - [93m  Val RMSE  :       0.2461[0m
+2026-03-02 21:31:37,116 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:31:37,116 - root - INFO -   Elapsed Time:    20.1 minutes
+2026-03-02 21:31:37,161 - root - INFO - Saved model at 56
+2026-03-02 21:31:37,161 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0607 (prev: 0.0607)[0m
+2026-03-02 21:31:37,161 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:56,796 - root - INFO - 
+2026-03-02 21:31:56,796 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:56,796 - root - INFO - [1mEpoch 58/100[0m
+2026-03-02 21:31:56,796 - root - INFO - [96m============================================================[0m
+2026-03-02 21:31:56,796 - root - INFO -   Train Loss:      0.0598
+2026-03-02 21:31:56,796 - root - INFO -   Validation Loss: 0.0606
+2026-03-02 21:31:56,796 - root - INFO - [93m  Val MAE   :       0.1852[0m
+2026-03-02 21:31:56,796 - root - INFO - [93m  Val RMSE  :       0.2460[0m
+2026-03-02 21:31:56,796 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:31:56,796 - root - INFO -   Elapsed Time:    20.4 minutes
+2026-03-02 21:31:56,842 - root - INFO - Saved model at 57
+2026-03-02 21:31:56,842 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0606 (prev: 0.0607)[0m
+2026-03-02 21:31:56,842 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:17,145 - root - INFO - 
+2026-03-02 21:32:17,145 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:17,145 - root - INFO - [1mEpoch 59/100[0m
+2026-03-02 21:32:17,145 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:17,145 - root - INFO -   Train Loss:      0.0597
+2026-03-02 21:32:17,145 - root - INFO -   Validation Loss: 0.0604
+2026-03-02 21:32:17,145 - root - INFO - [93m  Val MAE   :       0.1843[0m
+2026-03-02 21:32:17,145 - root - INFO - [93m  Val RMSE  :       0.2459[0m
+2026-03-02 21:32:17,145 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:32:17,145 - root - INFO -   Elapsed Time:    20.7 minutes
+2026-03-02 21:32:17,185 - root - INFO - Saved model at 58
+2026-03-02 21:32:17,189 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0604 (prev: 0.0606)[0m
+2026-03-02 21:32:17,189 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:38,358 - root - INFO - 
+2026-03-02 21:32:38,358 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:38,358 - root - INFO - [1mEpoch 60/100[0m
+2026-03-02 21:32:38,358 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:38,358 - root - INFO -   Train Loss:      0.0597
+2026-03-02 21:32:38,358 - root - INFO -   Validation Loss: 0.0603
+2026-03-02 21:32:38,358 - root - INFO - [93m  Val MAE   :       0.1844[0m
+2026-03-02 21:32:38,360 - root - INFO - [93m  Val RMSE  :       0.2456[0m
+2026-03-02 21:32:38,360 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:32:38,360 - root - INFO -   Elapsed Time:    21.1 minutes
+2026-03-02 21:32:38,406 - root - INFO - Saved model at 59
+2026-03-02 21:32:38,406 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0603 (prev: 0.0604)[0m
+2026-03-02 21:32:38,406 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:57,585 - root - INFO - 
+2026-03-02 21:32:57,585 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:57,585 - root - INFO - [1mEpoch 61/100[0m
+2026-03-02 21:32:57,585 - root - INFO - [96m============================================================[0m
+2026-03-02 21:32:57,585 - root - INFO -   Train Loss:      0.0596
+2026-03-02 21:32:57,585 - root - INFO -   Validation Loss: 0.0603
+2026-03-02 21:32:57,585 - root - INFO - [93m  Val MAE   :       0.1840[0m
+2026-03-02 21:32:57,585 - root - INFO - [93m  Val RMSE  :       0.2455[0m
+2026-03-02 21:32:57,585 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:32:57,585 - root - INFO -   Elapsed Time:    21.4 minutes
+2026-03-02 21:32:57,631 - root - INFO - Saved model at 60
+2026-03-02 21:32:57,631 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0603 (prev: 0.0603)[0m
+2026-03-02 21:32:57,631 - root - INFO - [96m============================================================[0m
+2026-03-02 21:33:25,902 - root - INFO - 
+2026-03-02 21:33:25,907 - root - INFO - [96m============================================================[0m
+2026-03-02 21:33:25,907 - root - INFO - [1mEpoch 62/100[0m
+2026-03-02 21:33:25,907 - root - INFO - [96m============================================================[0m
+2026-03-02 21:33:25,907 - root - INFO -   Train Loss:      0.0595
+2026-03-02 21:33:25,913 - root - INFO -   Validation Loss: 0.0601
+2026-03-02 21:33:25,913 - root - INFO - [93m  Val MAE   :       0.1844[0m
+2026-03-02 21:33:25,918 - root - INFO - [93m  Val RMSE  :       0.2453[0m
+2026-03-02 21:33:25,918 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:33:25,918 - root - INFO -   Elapsed Time:    21.9 minutes
+2026-03-02 21:33:26,115 - root - INFO - Saved model at 61
+2026-03-02 21:33:26,115 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0601 (prev: 0.0603)[0m
+2026-03-02 21:33:26,120 - root - INFO - [96m============================================================[0m
+2026-03-02 21:33:54,694 - root - INFO - 
+2026-03-02 21:33:54,696 - root - INFO - [96m============================================================[0m
+2026-03-02 21:33:54,696 - root - INFO - [1mEpoch 63/100[0m
+2026-03-02 21:33:54,696 - root - INFO - [96m============================================================[0m
+2026-03-02 21:33:54,696 - root - INFO -   Train Loss:      0.0594
+2026-03-02 21:33:54,696 - root - INFO -   Validation Loss: 0.0601
+2026-03-02 21:33:54,696 - root - INFO - [93m  Val MAE   :       0.1838[0m
+2026-03-02 21:33:54,699 - root - INFO - [93m  Val RMSE  :       0.2451[0m
+2026-03-02 21:33:54,699 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:33:54,699 - root - INFO -   Elapsed Time:    22.3 minutes
+2026-03-02 21:33:54,812 - root - INFO - Saved model at 62
+2026-03-02 21:33:54,814 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0601 (prev: 0.0601)[0m
+2026-03-02 21:33:54,814 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:18,021 - root - INFO - 
+2026-03-02 21:34:18,022 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:18,022 - root - INFO - [1mEpoch 64/100[0m
+2026-03-02 21:34:18,022 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:18,022 - root - INFO -   Train Loss:      0.0594
+2026-03-02 21:34:18,022 - root - INFO -   Validation Loss: 0.0600
+2026-03-02 21:34:18,022 - root - INFO - [93m  Val MAE   :       0.1834[0m
+2026-03-02 21:34:18,022 - root - INFO - [93m  Val RMSE  :       0.2449[0m
+2026-03-02 21:34:18,022 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:34:18,022 - root - INFO -   Elapsed Time:    22.7 minutes
+2026-03-02 21:34:18,064 - root - INFO - Saved model at 63
+2026-03-02 21:34:18,064 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0600 (prev: 0.0601)[0m
+2026-03-02 21:34:18,064 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:38,752 - root - INFO - 
+2026-03-02 21:34:38,752 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:38,752 - root - INFO - [1mEpoch 65/100[0m
+2026-03-02 21:34:38,752 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:38,752 - root - INFO -   Train Loss:      0.0593
+2026-03-02 21:34:38,752 - root - INFO -   Validation Loss: 0.0600
+2026-03-02 21:34:38,752 - root - INFO - [93m  Val MAE   :       0.1838[0m
+2026-03-02 21:34:38,752 - root - INFO - [93m  Val RMSE  :       0.2448[0m
+2026-03-02 21:34:38,752 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:34:38,752 - root - INFO -   Elapsed Time:    23.1 minutes
+2026-03-02 21:34:38,794 - root - INFO - Saved model at 64
+2026-03-02 21:34:38,794 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0600 (prev: 0.0600)[0m
+2026-03-02 21:34:38,794 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:58,193 - root - INFO - 
+2026-03-02 21:34:58,193 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:58,193 - root - INFO - [1mEpoch 66/100[0m
+2026-03-02 21:34:58,193 - root - INFO - [96m============================================================[0m
+2026-03-02 21:34:58,193 - root - INFO -   Train Loss:      0.0592
+2026-03-02 21:34:58,193 - root - INFO -   Validation Loss: 0.0599
+2026-03-02 21:34:58,193 - root - INFO - [93m  Val MAE   :       0.1834[0m
+2026-03-02 21:34:58,193 - root - INFO - [93m  Val RMSE  :       0.2448[0m
+2026-03-02 21:34:58,193 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:34:58,193 - root - INFO -   Elapsed Time:    23.4 minutes
+2026-03-02 21:34:58,237 - root - INFO - Saved model at 65
+2026-03-02 21:34:58,238 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0599 (prev: 0.0600)[0m
+2026-03-02 21:34:58,238 - root - INFO - [96m============================================================[0m
+2026-03-02 21:35:19,025 - root - INFO - 
+2026-03-02 21:35:19,025 - root - INFO - [96m============================================================[0m
+2026-03-02 21:35:19,025 - root - INFO - [1mEpoch 67/100[0m
+2026-03-02 21:35:19,025 - root - INFO - [96m============================================================[0m
+2026-03-02 21:35:19,025 - root - INFO -   Train Loss:      0.0592
+2026-03-02 21:35:19,025 - root - INFO -   Validation Loss: 0.0598
+2026-03-02 21:35:19,025 - root - INFO - [93m  Val MAE   :       0.1829[0m
+2026-03-02 21:35:19,025 - root - INFO - [93m  Val RMSE  :       0.2445[0m
+2026-03-02 21:35:19,025 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:35:19,025 - root - INFO -   Elapsed Time:    23.7 minutes
+2026-03-02 21:35:19,071 - root - INFO - Saved model at 66
+2026-03-02 21:35:19,071 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0598 (prev: 0.0599)[0m
+2026-03-02 21:35:19,071 - root - INFO - [96m============================================================[0m
+2026-03-02 21:35:39,725 - root - INFO - 
+2026-03-02 21:35:39,725 - root - INFO - [96m============================================================[0m
+2026-03-02 21:35:39,727 - root - INFO - [1mEpoch 68/100[0m
+2026-03-02 21:35:39,727 - root - INFO - [96m============================================================[0m
+2026-03-02 21:35:39,727 - root - INFO -   Train Loss:      0.0591
+2026-03-02 21:35:39,727 - root - INFO -   Validation Loss: 0.0597
+2026-03-02 21:35:39,727 - root - INFO - [93m  Val MAE   :       0.1831[0m
+2026-03-02 21:35:39,727 - root - INFO - [93m  Val RMSE  :       0.2444[0m
+2026-03-02 21:35:39,727 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:35:39,727 - root - INFO -   Elapsed Time:    24.1 minutes
+2026-03-02 21:35:39,768 - root - INFO - Saved model at 67
+2026-03-02 21:35:39,768 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0597 (prev: 0.0598)[0m
+2026-03-02 21:35:39,768 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:00,026 - root - INFO - 
+2026-03-02 21:36:00,026 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:00,026 - root - INFO - [1mEpoch 69/100[0m
+2026-03-02 21:36:00,031 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:00,031 - root - INFO -   Train Loss:      0.0591
+2026-03-02 21:36:00,031 - root - INFO -   Validation Loss: 0.0597
+2026-03-02 21:36:00,031 - root - INFO - [93m  Val MAE   :       0.1830[0m
+2026-03-02 21:36:00,031 - root - INFO - [93m  Val RMSE  :       0.2443[0m
+2026-03-02 21:36:00,031 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:36:00,031 - root - INFO -   Elapsed Time:    24.4 minutes
+2026-03-02 21:36:00,083 - root - INFO - Saved model at 68
+2026-03-02 21:36:00,083 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0597 (prev: 0.0597)[0m
+2026-03-02 21:36:00,083 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:20,174 - root - INFO - 
+2026-03-02 21:36:20,174 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:20,174 - root - INFO - [1mEpoch 70/100[0m
+2026-03-02 21:36:20,174 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:20,174 - root - INFO -   Train Loss:      0.0590
+2026-03-02 21:36:20,174 - root - INFO -   Validation Loss: 0.0596
+2026-03-02 21:36:20,174 - root - INFO - [93m  Val MAE   :       0.1828[0m
+2026-03-02 21:36:20,174 - root - INFO - [93m  Val RMSE  :       0.2441[0m
+2026-03-02 21:36:20,174 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:36:20,174 - root - INFO -   Elapsed Time:    24.8 minutes
+2026-03-02 21:36:20,220 - root - INFO - Saved model at 69
+2026-03-02 21:36:20,220 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0596 (prev: 0.0597)[0m
+2026-03-02 21:36:20,222 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:39,681 - root - INFO - 
+2026-03-02 21:36:39,681 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:39,681 - root - INFO - [1mEpoch 71/100[0m
+2026-03-02 21:36:39,681 - root - INFO - [96m============================================================[0m
+2026-03-02 21:36:39,681 - root - INFO -   Train Loss:      0.0590
+2026-03-02 21:36:39,681 - root - INFO -   Validation Loss: 0.0595
+2026-03-02 21:36:39,681 - root - INFO - [93m  Val MAE   :       0.1821[0m
+2026-03-02 21:36:39,681 - root - INFO - [93m  Val RMSE  :       0.2440[0m
+2026-03-02 21:36:39,681 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:36:39,681 - root - INFO -   Elapsed Time:    25.1 minutes
+2026-03-02 21:36:39,726 - root - INFO - Saved model at 70
+2026-03-02 21:36:39,726 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0595 (prev: 0.0596)[0m
+2026-03-02 21:36:39,726 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:00,604 - root - INFO - 
+2026-03-02 21:37:00,604 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:00,604 - root - INFO - [1mEpoch 72/100[0m
+2026-03-02 21:37:00,604 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:00,609 - root - INFO -   Train Loss:      0.0589
+2026-03-02 21:37:00,609 - root - INFO -   Validation Loss: 0.0595
+2026-03-02 21:37:00,609 - root - INFO - [93m  Val MAE   :       0.1828[0m
+2026-03-02 21:37:00,609 - root - INFO - [93m  Val RMSE  :       0.2439[0m
+2026-03-02 21:37:00,609 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:37:00,609 - root - INFO -   Elapsed Time:    25.4 minutes
+2026-03-02 21:37:00,650 - root - INFO - Saved model at 71
+2026-03-02 21:37:00,650 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0595 (prev: 0.0595)[0m
+2026-03-02 21:37:00,650 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:20,980 - root - INFO - 
+2026-03-02 21:37:20,980 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:20,980 - root - INFO - [1mEpoch 73/100[0m
+2026-03-02 21:37:20,980 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:20,980 - root - INFO -   Train Loss:      0.0589
+2026-03-02 21:37:20,980 - root - INFO -   Validation Loss: 0.0595
+2026-03-02 21:37:20,980 - root - INFO - [93m  Val MAE   :       0.1824[0m
+2026-03-02 21:37:20,980 - root - INFO - [93m  Val RMSE  :       0.2438[0m
+2026-03-02 21:37:20,980 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:37:20,980 - root - INFO -   Elapsed Time:    25.8 minutes
+2026-03-02 21:37:21,020 - root - INFO - Saved model at 72
+2026-03-02 21:37:21,020 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0595 (prev: 0.0595)[0m
+2026-03-02 21:37:21,020 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:40,128 - root - INFO - 
+2026-03-02 21:37:40,130 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:40,130 - root - INFO - [1mEpoch 74/100[0m
+2026-03-02 21:37:40,130 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:40,130 - root - INFO -   Train Loss:      0.0588
+2026-03-02 21:37:40,130 - root - INFO -   Validation Loss: 0.0594
+2026-03-02 21:37:40,130 - root - INFO - [93m  Val MAE   :       0.1816[0m
+2026-03-02 21:37:40,130 - root - INFO - [93m  Val RMSE  :       0.2437[0m
+2026-03-02 21:37:40,130 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:37:40,130 - root - INFO -   Elapsed Time:    26.1 minutes
+2026-03-02 21:37:40,172 - root - INFO - Saved model at 73
+2026-03-02 21:37:40,172 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0594 (prev: 0.0595)[0m
+2026-03-02 21:37:40,172 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:59,394 - root - INFO - 
+2026-03-02 21:37:59,394 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:59,394 - root - INFO - [1mEpoch 75/100[0m
+2026-03-02 21:37:59,394 - root - INFO - [96m============================================================[0m
+2026-03-02 21:37:59,394 - root - INFO -   Train Loss:      0.0587
+2026-03-02 21:37:59,394 - root - INFO -   Validation Loss: 0.0593
+2026-03-02 21:37:59,394 - root - INFO - [93m  Val MAE   :       0.1822[0m
+2026-03-02 21:37:59,394 - root - INFO - [93m  Val RMSE  :       0.2436[0m
+2026-03-02 21:37:59,394 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:37:59,394 - root - INFO -   Elapsed Time:    26.4 minutes
+2026-03-02 21:37:59,436 - root - INFO - Saved model at 74
+2026-03-02 21:37:59,436 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0593 (prev: 0.0594)[0m
+2026-03-02 21:37:59,436 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:18,999 - root - INFO - 
+2026-03-02 21:38:18,999 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:18,999 - root - INFO - [1mEpoch 76/100[0m
+2026-03-02 21:38:18,999 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:18,999 - root - INFO -   Train Loss:      0.0587
+2026-03-02 21:38:18,999 - root - INFO -   Validation Loss: 0.0593
+2026-03-02 21:38:18,999 - root - INFO - [93m  Val MAE   :       0.1818[0m
+2026-03-02 21:38:18,999 - root - INFO - [93m  Val RMSE  :       0.2435[0m
+2026-03-02 21:38:18,999 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:38:18,999 - root - INFO -   Elapsed Time:    26.7 minutes
+2026-03-02 21:38:19,051 - root - INFO - Saved model at 75
+2026-03-02 21:38:19,051 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0593 (prev: 0.0593)[0m
+2026-03-02 21:38:19,051 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:38,654 - root - INFO - 
+2026-03-02 21:38:38,654 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:38,654 - root - INFO - [1mEpoch 77/100[0m
+2026-03-02 21:38:38,654 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:38,654 - root - INFO -   Train Loss:      0.0586
+2026-03-02 21:38:38,654 - root - INFO -   Validation Loss: 0.0592
+2026-03-02 21:38:38,654 - root - INFO - [93m  Val MAE   :       0.1819[0m
+2026-03-02 21:38:38,654 - root - INFO - [93m  Val RMSE  :       0.2434[0m
+2026-03-02 21:38:38,654 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:38:38,654 - root - INFO -   Elapsed Time:    27.1 minutes
+2026-03-02 21:38:38,705 - root - INFO - Saved model at 76
+2026-03-02 21:38:38,705 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0592 (prev: 0.0593)[0m
+2026-03-02 21:38:38,705 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:58,218 - root - INFO - 
+2026-03-02 21:38:58,218 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:58,218 - root - INFO - [1mEpoch 78/100[0m
+2026-03-02 21:38:58,218 - root - INFO - [96m============================================================[0m
+2026-03-02 21:38:58,218 - root - INFO -   Train Loss:      0.0586
+2026-03-02 21:38:58,218 - root - INFO -   Validation Loss: 0.0592
+2026-03-02 21:38:58,218 - root - INFO - [93m  Val MAE   :       0.1812[0m
+2026-03-02 21:38:58,218 - root - INFO - [93m  Val RMSE  :       0.2434[0m
+2026-03-02 21:38:58,220 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:38:58,220 - root - INFO -   Elapsed Time:    27.4 minutes
+2026-03-02 21:38:58,220 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:18,058 - root - INFO - 
+2026-03-02 21:39:18,058 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:18,058 - root - INFO - [1mEpoch 79/100[0m
+2026-03-02 21:39:18,058 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:18,058 - root - INFO -   Train Loss:      0.0586
+2026-03-02 21:39:18,058 - root - INFO -   Validation Loss: 0.0592
+2026-03-02 21:39:18,058 - root - INFO - [93m  Val MAE   :       0.1813[0m
+2026-03-02 21:39:18,058 - root - INFO - [93m  Val RMSE  :       0.2433[0m
+2026-03-02 21:39:18,058 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:39:18,058 - root - INFO -   Elapsed Time:    27.7 minutes
+2026-03-02 21:39:18,058 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:38,975 - root - INFO - 
+2026-03-02 21:39:38,975 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:38,975 - root - INFO - [1mEpoch 80/100[0m
+2026-03-02 21:39:38,975 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:38,975 - root - INFO -   Train Loss:      0.0585
+2026-03-02 21:39:38,975 - root - INFO -   Validation Loss: 0.0591
+2026-03-02 21:39:38,975 - root - INFO - [93m  Val MAE   :       0.1811[0m
+2026-03-02 21:39:38,975 - root - INFO - [93m  Val RMSE  :       0.2431[0m
+2026-03-02 21:39:38,975 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:39:38,975 - root - INFO -   Elapsed Time:    28.1 minutes
+2026-03-02 21:39:39,027 - root - INFO - Saved model at 79
+2026-03-02 21:39:39,027 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0591 (prev: 0.0592)[0m
+2026-03-02 21:39:39,027 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:58,627 - root - INFO - 
+2026-03-02 21:39:58,627 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:58,627 - root - INFO - [1mEpoch 81/100[0m
+2026-03-02 21:39:58,627 - root - INFO - [96m============================================================[0m
+2026-03-02 21:39:58,627 - root - INFO -   Train Loss:      0.0585
+2026-03-02 21:39:58,627 - root - INFO -   Validation Loss: 0.0590
+2026-03-02 21:39:58,627 - root - INFO - [93m  Val MAE   :       0.1811[0m
+2026-03-02 21:39:58,627 - root - INFO - [93m  Val RMSE  :       0.2430[0m
+2026-03-02 21:39:58,627 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:39:58,627 - root - INFO -   Elapsed Time:    28.4 minutes
+2026-03-02 21:39:58,674 - root - INFO - Saved model at 80
+2026-03-02 21:39:58,674 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0590 (prev: 0.0591)[0m
+2026-03-02 21:39:58,674 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:19,632 - root - INFO - 
+2026-03-02 21:40:19,632 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:19,632 - root - INFO - [1mEpoch 82/100[0m
+2026-03-02 21:40:19,632 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:19,632 - root - INFO -   Train Loss:      0.0584
+2026-03-02 21:40:19,632 - root - INFO -   Validation Loss: 0.0590
+2026-03-02 21:40:19,632 - root - INFO - [93m  Val MAE   :       0.1810[0m
+2026-03-02 21:40:19,632 - root - INFO - [93m  Val RMSE  :       0.2429[0m
+2026-03-02 21:40:19,632 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:40:19,632 - root - INFO -   Elapsed Time:    28.8 minutes
+2026-03-02 21:40:19,677 - root - INFO - Saved model at 81
+2026-03-02 21:40:19,677 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0590 (prev: 0.0590)[0m
+2026-03-02 21:40:19,678 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:39,216 - root - INFO - 
+2026-03-02 21:40:39,216 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:39,216 - root - INFO - [1mEpoch 83/100[0m
+2026-03-02 21:40:39,216 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:39,216 - root - INFO -   Train Loss:      0.0584
+2026-03-02 21:40:39,216 - root - INFO -   Validation Loss: 0.0590
+2026-03-02 21:40:39,216 - root - INFO - [93m  Val MAE   :       0.1805[0m
+2026-03-02 21:40:39,216 - root - INFO - [93m  Val RMSE  :       0.2429[0m
+2026-03-02 21:40:39,216 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:40:39,216 - root - INFO -   Elapsed Time:    29.1 minutes
+2026-03-02 21:40:39,273 - root - INFO - Saved model at 82
+2026-03-02 21:40:39,273 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0590 (prev: 0.0590)[0m
+2026-03-02 21:40:39,273 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:59,813 - root - INFO - 
+2026-03-02 21:40:59,813 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:59,813 - root - INFO - [1mEpoch 84/100[0m
+2026-03-02 21:40:59,813 - root - INFO - [96m============================================================[0m
+2026-03-02 21:40:59,813 - root - INFO -   Train Loss:      0.0583
+2026-03-02 21:40:59,813 - root - INFO -   Validation Loss: 0.0590
+2026-03-02 21:40:59,813 - root - INFO - [93m  Val MAE   :       0.1806[0m
+2026-03-02 21:40:59,813 - root - INFO - [93m  Val RMSE  :       0.2428[0m
+2026-03-02 21:40:59,813 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:40:59,813 - root - INFO -   Elapsed Time:    29.4 minutes
+2026-03-02 21:40:59,850 - root - INFO - Saved model at 83
+2026-03-02 21:40:59,850 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0590 (prev: 0.0590)[0m
+2026-03-02 21:40:59,850 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:19,077 - root - INFO - 
+2026-03-02 21:41:19,077 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:19,077 - root - INFO - [1mEpoch 85/100[0m
+2026-03-02 21:41:19,077 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:19,082 - root - INFO -   Train Loss:      0.0583
+2026-03-02 21:41:19,082 - root - INFO -   Validation Loss: 0.0589
+2026-03-02 21:41:19,082 - root - INFO - [93m  Val MAE   :       0.1809[0m
+2026-03-02 21:41:19,082 - root - INFO - [93m  Val RMSE  :       0.2427[0m
+2026-03-02 21:41:19,082 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:41:19,082 - root - INFO -   Elapsed Time:    29.7 minutes
+2026-03-02 21:41:19,129 - root - INFO - Saved model at 84
+2026-03-02 21:41:19,129 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0589 (prev: 0.0590)[0m
+2026-03-02 21:41:19,129 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:40,066 - root - INFO - 
+2026-03-02 21:41:40,066 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:40,066 - root - INFO - [1mEpoch 86/100[0m
+2026-03-02 21:41:40,066 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:40,066 - root - INFO -   Train Loss:      0.0583
+2026-03-02 21:41:40,066 - root - INFO -   Validation Loss: 0.0589
+2026-03-02 21:41:40,066 - root - INFO - [93m  Val MAE   :       0.1805[0m
+2026-03-02 21:41:40,066 - root - INFO - [93m  Val RMSE  :       0.2426[0m
+2026-03-02 21:41:40,066 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:41:40,066 - root - INFO -   Elapsed Time:    30.1 minutes
+2026-03-02 21:41:40,066 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:59,161 - root - INFO - 
+2026-03-02 21:41:59,161 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:59,161 - root - INFO - [1mEpoch 87/100[0m
+2026-03-02 21:41:59,161 - root - INFO - [96m============================================================[0m
+2026-03-02 21:41:59,161 - root - INFO -   Train Loss:      0.0582
+2026-03-02 21:41:59,161 - root - INFO -   Validation Loss: 0.0589
+2026-03-02 21:41:59,161 - root - INFO - [93m  Val MAE   :       0.1802[0m
+2026-03-02 21:41:59,161 - root - INFO - [93m  Val RMSE  :       0.2426[0m
+2026-03-02 21:41:59,161 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:41:59,161 - root - INFO -   Elapsed Time:    30.4 minutes
+2026-03-02 21:41:59,161 - root - INFO - [96m============================================================[0m
+2026-03-02 21:42:18,803 - root - INFO - 
+2026-03-02 21:42:18,803 - root - INFO - [96m============================================================[0m
+2026-03-02 21:42:18,803 - root - INFO - [1mEpoch 88/100[0m
+2026-03-02 21:42:18,803 - root - INFO - [96m============================================================[0m
+2026-03-02 21:42:18,803 - root - INFO -   Train Loss:      0.0582
+2026-03-02 21:42:18,803 - root - INFO -   Validation Loss: 0.0588
+2026-03-02 21:42:18,803 - root - INFO - [93m  Val MAE   :       0.1804[0m
+2026-03-02 21:42:18,803 - root - INFO - [93m  Val RMSE  :       0.2425[0m
+2026-03-02 21:42:18,803 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:42:18,803 - root - INFO -   Elapsed Time:    30.7 minutes
+2026-03-02 21:42:18,847 - root - INFO - Saved model at 87
+2026-03-02 21:42:18,847 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0588 (prev: 0.0589)[0m
+2026-03-02 21:42:18,847 - root - INFO - [96m============================================================[0m
+2026-03-02 21:42:40,910 - root - INFO - 
+2026-03-02 21:42:40,910 - root - INFO - [96m============================================================[0m
+2026-03-02 21:42:40,910 - root - INFO - [1mEpoch 89/100[0m
+2026-03-02 21:42:40,910 - root - INFO - [96m============================================================[0m
+2026-03-02 21:42:40,910 - root - INFO -   Train Loss:      0.0582
+2026-03-02 21:42:40,910 - root - INFO -   Validation Loss: 0.0588
+2026-03-02 21:42:40,910 - root - INFO - [93m  Val MAE   :       0.1800[0m
+2026-03-02 21:42:40,910 - root - INFO - [93m  Val RMSE  :       0.2425[0m
+2026-03-02 21:42:40,910 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:42:40,910 - root - INFO -   Elapsed Time:    31.1 minutes
+2026-03-02 21:42:40,962 - root - INFO - Saved model at 88
+2026-03-02 21:42:40,965 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0588 (prev: 0.0588)[0m
+2026-03-02 21:42:40,965 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:02,308 - root - INFO - 
+2026-03-02 21:43:02,308 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:02,308 - root - INFO - [1mEpoch 90/100[0m
+2026-03-02 21:43:02,308 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:02,308 - root - INFO -   Train Loss:      0.0581
+2026-03-02 21:43:02,310 - root - INFO -   Validation Loss: 0.0588
+2026-03-02 21:43:02,310 - root - INFO - [93m  Val MAE   :       0.1796[0m
+2026-03-02 21:43:02,310 - root - INFO - [93m  Val RMSE  :       0.2423[0m
+2026-03-02 21:43:02,310 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:43:02,310 - root - INFO -   Elapsed Time:    31.5 minutes
+2026-03-02 21:43:02,349 - root - INFO - Saved model at 89
+2026-03-02 21:43:02,349 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0588 (prev: 0.0588)[0m
+2026-03-02 21:43:02,349 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:22,826 - root - INFO - 
+2026-03-02 21:43:22,826 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:22,826 - root - INFO - [1mEpoch 91/100[0m
+2026-03-02 21:43:22,826 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:22,826 - root - INFO -   Train Loss:      0.0581
+2026-03-02 21:43:22,826 - root - INFO -   Validation Loss: 0.0587
+2026-03-02 21:43:22,826 - root - INFO - [93m  Val MAE   :       0.1799[0m
+2026-03-02 21:43:22,826 - root - INFO - [93m  Val RMSE  :       0.2423[0m
+2026-03-02 21:43:22,826 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:43:22,826 - root - INFO -   Elapsed Time:    31.8 minutes
+2026-03-02 21:43:22,867 - root - INFO - Saved model at 90
+2026-03-02 21:43:22,867 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0587 (prev: 0.0588)[0m
+2026-03-02 21:43:22,867 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:42,476 - root - INFO - 
+2026-03-02 21:43:42,476 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:42,476 - root - INFO - [1mEpoch 92/100[0m
+2026-03-02 21:43:42,476 - root - INFO - [96m============================================================[0m
+2026-03-02 21:43:42,476 - root - INFO -   Train Loss:      0.0580
+2026-03-02 21:43:42,476 - root - INFO -   Validation Loss: 0.0587
+2026-03-02 21:43:42,476 - root - INFO - [93m  Val MAE   :       0.1799[0m
+2026-03-02 21:43:42,476 - root - INFO - [93m  Val RMSE  :       0.2423[0m
+2026-03-02 21:43:42,476 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:43:42,476 - root - INFO -   Elapsed Time:    32.1 minutes
+2026-03-02 21:43:42,517 - root - INFO - Saved model at 91
+2026-03-02 21:43:42,517 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0587 (prev: 0.0587)[0m
+2026-03-02 21:43:42,517 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:01,796 - root - INFO - 
+2026-03-02 21:44:01,796 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:01,796 - root - INFO - [1mEpoch 93/100[0m
+2026-03-02 21:44:01,796 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:01,796 - root - INFO -   Train Loss:      0.0580
+2026-03-02 21:44:01,796 - root - INFO -   Validation Loss: 0.0587
+2026-03-02 21:44:01,796 - root - INFO - [93m  Val MAE   :       0.1792[0m
+2026-03-02 21:44:01,796 - root - INFO - [93m  Val RMSE  :       0.2422[0m
+2026-03-02 21:44:01,796 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:44:01,796 - root - INFO -   Elapsed Time:    32.5 minutes
+2026-03-02 21:44:01,843 - root - INFO - Saved model at 92
+2026-03-02 21:44:01,843 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0587 (prev: 0.0587)[0m
+2026-03-02 21:44:01,843 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:21,400 - root - INFO - 
+2026-03-02 21:44:21,400 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:21,400 - root - INFO - [1mEpoch 94/100[0m
+2026-03-02 21:44:21,400 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:21,400 - root - INFO -   Train Loss:      0.0580
+2026-03-02 21:44:21,400 - root - INFO -   Validation Loss: 0.0586
+2026-03-02 21:44:21,400 - root - INFO - [93m  Val MAE   :       0.1793[0m
+2026-03-02 21:44:21,400 - root - INFO - [93m  Val RMSE  :       0.2421[0m
+2026-03-02 21:44:21,400 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:44:21,400 - root - INFO -   Elapsed Time:    32.8 minutes
+2026-03-02 21:44:21,445 - root - INFO - Saved model at 93
+2026-03-02 21:44:21,445 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0586 (prev: 0.0587)[0m
+2026-03-02 21:44:21,445 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:41,383 - root - INFO - 
+2026-03-02 21:44:41,383 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:41,383 - root - INFO - [1mEpoch 95/100[0m
+2026-03-02 21:44:41,383 - root - INFO - [96m============================================================[0m
+2026-03-02 21:44:41,383 - root - INFO -   Train Loss:      0.0579
+2026-03-02 21:44:41,383 - root - INFO -   Validation Loss: 0.0586
+2026-03-02 21:44:41,383 - root - INFO - [93m  Val MAE   :       0.1793[0m
+2026-03-02 21:44:41,383 - root - INFO - [93m  Val RMSE  :       0.2421[0m
+2026-03-02 21:44:41,383 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:44:41,383 - root - INFO -   Elapsed Time:    33.1 minutes
+2026-03-02 21:44:41,429 - root - INFO - Saved model at 94
+2026-03-02 21:44:41,429 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0586 (prev: 0.0586)[0m
+2026-03-02 21:44:41,430 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:01,493 - root - INFO - 
+2026-03-02 21:45:01,493 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:01,493 - root - INFO - [1mEpoch 96/100[0m
+2026-03-02 21:45:01,493 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:01,493 - root - INFO -   Train Loss:      0.0579
+2026-03-02 21:45:01,493 - root - INFO -   Validation Loss: 0.0586
+2026-03-02 21:45:01,493 - root - INFO - [93m  Val MAE   :       0.1789[0m
+2026-03-02 21:45:01,493 - root - INFO - [93m  Val RMSE  :       0.2420[0m
+2026-03-02 21:45:01,493 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:45:01,493 - root - INFO -   Elapsed Time:    33.5 minutes
+2026-03-02 21:45:01,493 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:21,271 - root - INFO - 
+2026-03-02 21:45:21,271 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:21,271 - root - INFO - [1mEpoch 97/100[0m
+2026-03-02 21:45:21,271 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:21,271 - root - INFO -   Train Loss:      0.0579
+2026-03-02 21:45:21,271 - root - INFO -   Validation Loss: 0.0586
+2026-03-02 21:45:21,271 - root - INFO - [93m  Val MAE   :       0.1792[0m
+2026-03-02 21:45:21,271 - root - INFO - [93m  Val RMSE  :       0.2419[0m
+2026-03-02 21:45:21,271 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:45:21,271 - root - INFO -   Elapsed Time:    33.8 minutes
+2026-03-02 21:45:21,328 - root - INFO - Saved model at 96
+2026-03-02 21:45:21,328 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0586 (prev: 0.0586)[0m
+2026-03-02 21:45:21,328 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:41,199 - root - INFO - 
+2026-03-02 21:45:41,199 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:41,199 - root - INFO - [1mEpoch 98/100[0m
+2026-03-02 21:45:41,199 - root - INFO - [96m============================================================[0m
+2026-03-02 21:45:41,199 - root - INFO -   Train Loss:      0.0578
+2026-03-02 21:45:41,199 - root - INFO -   Validation Loss: 0.0586
+2026-03-02 21:45:41,199 - root - INFO - [93m  Val MAE   :       0.1791[0m
+2026-03-02 21:45:41,199 - root - INFO - [93m  Val RMSE  :       0.2419[0m
+2026-03-02 21:45:41,202 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:45:41,202 - root - INFO -   Elapsed Time:    34.1 minutes
+2026-03-02 21:45:41,251 - root - INFO - Saved model at 97
+2026-03-02 21:45:41,251 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0586 (prev: 0.0586)[0m
+2026-03-02 21:45:41,251 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:02,277 - root - INFO - 
+2026-03-02 21:46:02,277 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:02,277 - root - INFO - [1mEpoch 99/100[0m
+2026-03-02 21:46:02,277 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:02,277 - root - INFO -   Train Loss:      0.0578
+2026-03-02 21:46:02,277 - root - INFO -   Validation Loss: 0.0584
+2026-03-02 21:46:02,277 - root - INFO - [93m  Val MAE   :       0.1792[0m
+2026-03-02 21:46:02,277 - root - INFO - [93m  Val RMSE  :       0.2419[0m
+2026-03-02 21:46:02,277 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:46:02,277 - root - INFO -   Elapsed Time:    34.5 minutes
+2026-03-02 21:46:02,324 - root - INFO - Saved model at 98
+2026-03-02 21:46:02,324 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 0.0584 (prev: 0.0586)[0m
+2026-03-02 21:46:02,324 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:24,294 - root - INFO - 
+2026-03-02 21:46:24,294 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:24,294 - root - INFO - [1mEpoch 100/100[0m
+2026-03-02 21:46:24,294 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:24,294 - root - INFO -   Train Loss:      0.0578
+2026-03-02 21:46:24,294 - root - INFO -   Validation Loss: 0.0585
+2026-03-02 21:46:24,294 - root - INFO - [93m  Val MAE   :       0.1793[0m
+2026-03-02 21:46:24,294 - root - INFO - [93m  Val RMSE  :       0.2418[0m
+2026-03-02 21:46:24,294 - root - INFO -   Learning Rate:   0.000100
+2026-03-02 21:46:24,294 - root - INFO -   Elapsed Time:    34.8 minutes
+2026-03-02 21:46:24,294 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:24,294 - root - INFO - 
+2026-03-02 21:46:24,294 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:24,294 - root - INFO - [92mTraining completed![0m
+2026-03-02 21:46:24,294 - root - INFO - [96m  Best epoch: 99[0m
+2026-03-02 21:46:24,294 - root - INFO - [96m  Best Val Loss: 0.0584[0m
+2026-03-02 21:46:24,294 - root - INFO - [93m  Best Val MAE:  0.1792[0m
+2026-03-02 21:46:24,294 - root - INFO - [93m  Best Val RMSE: 0.2419[0m
+2026-03-02 21:46:24,294 - root - INFO -   Total training time: 34.8 minutes
+2026-03-02 21:46:24,294 - root - INFO -   Avg train time/epoch: 17.5s
+2026-03-02 21:46:24,294 - root - INFO -   Avg eval time/epoch:  1.7s
+2026-03-02 21:46:24,294 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:24,373 - root - INFO - Loaded model at 98
+2026-03-02 21:46:24,666 - libcity.utils.meteo_visualization - INFO - Loss curve saved to D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\loss_curve.png
+2026-03-02 21:46:24,666 - root - INFO - [92mLoss curve saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\loss_curve.png[0m
+2026-03-02 21:46:24,666 - Baseline_ASTGCN_Cloud - INFO - Training finished, best val loss: 0.0584
+2026-03-02 21:46:24,666 - Baseline_ASTGCN_Cloud - INFO - Training finished, best val loss: 0.0584
+2026-03-02 21:46:24,667 - root - INFO - Saved model at D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\model_cache\ASTGCN_Cloud_best.m
+2026-03-02 21:46:24,716 - Baseline_ASTGCN_Cloud - INFO - Best model saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\model_cache\ASTGCN_Cloud_best.m
+2026-03-02 21:46:24,716 - Baseline_ASTGCN_Cloud - INFO - Best model saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\model_cache\ASTGCN_Cloud_best.m
+2026-03-02 21:46:25,026 - Baseline_ASTGCN_Cloud - INFO - Cleaned 94 intermediate checkpoint(s), kept only best model
+2026-03-02 21:46:25,026 - Baseline_ASTGCN_Cloud - INFO - Cleaned 94 intermediate checkpoint(s), kept only best model
+2026-03-02 21:46:25,026 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:46:25,026 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:46:25,026 - root - INFO - 
+2026-03-02 21:46:25,026 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:25,026 - root - INFO - [1mStarting evaluation on test set...[0m
+2026-03-02 21:46:25,026 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:28,296 - root - INFO - 
+2026-03-02 21:46:28,296 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:28,296 - root - INFO - [1mTest Results: ASTGCN on Cloud[0m
+2026-03-02 21:46:28,296 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:28,296 - root - INFO - [93m  Test MAE  : 0.1832[0m
+2026-03-02 21:46:28,296 - root - INFO - [93m  Test RMSE : 0.2430[0m
+2026-03-02 21:46:28,296 - root - INFO - [96m  Time steps: 12[0m
+2026-03-02 21:46:28,296 - root - INFO - [96m----------------------------------------[0m
+2026-03-02 21:46:28,296 - root - INFO - [1m  Step         MAE        RMSE[0m
+2026-03-02 21:46:28,296 - root - INFO - [96m----------------------------------------[0m
+2026-03-02 21:46:28,300 - root - INFO -      1      0.0891      0.1243
+2026-03-02 21:46:28,305 - root - INFO -      2      0.1242      0.1738
+2026-03-02 21:46:28,305 - root - INFO -      3      0.1452      0.2013
+2026-03-02 21:46:28,310 - root - INFO -      4      0.1680      0.2241
+2026-03-02 21:46:28,316 - root - INFO -      5      0.1808      0.2385
+2026-03-02 21:46:28,316 - root - INFO -      6      0.1930      0.2509
+2026-03-02 21:46:28,321 - root - INFO -      7      0.2002      0.2594
+2026-03-02 21:46:28,326 - root - INFO -      8      0.2112      0.2674
+2026-03-02 21:46:28,331 - root - INFO -      9      0.2150      0.2730
+2026-03-02 21:46:28,331 - root - INFO -     10      0.2223      0.2795
+2026-03-02 21:46:28,336 - root - INFO -     11      0.2220      0.2818
+2026-03-02 21:46:28,342 - root - INFO -     12      0.2277      0.2853
+2026-03-02 21:46:28,342 - root - INFO - [96m----------------------------------------[0m
+2026-03-02 21:46:28,342 - root - INFO - [1m   Avg      0.1832      0.2430[0m
+2026-03-02 21:46:28,342 - root - INFO - [96m============================================================[0m
+2026-03-02 21:46:31,109 - root - INFO - [92mPredictions saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\evaluate_cache\2026_03_02_21_46_28_ASTGCN_Cloud_predictions.npz[0m
+2026-03-02 21:46:31,121 - root - INFO - [92mMetrics saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\evaluate_cache\2026_03_02_21_46_31_ASTGCN_Cloud_metrics.csv[0m
+2026-03-02 21:46:31,130 - root - INFO - 
+[96m         MAE      RMSE
+1   0.089064  0.124291
+2   0.124195  0.173849
+3   0.145174  0.201265
+4   0.168013  0.224075
+5   0.180813  0.238450
+6   0.192969  0.250866
+7   0.200241  0.259441
+8   0.211216  0.267412
+9   0.214956  0.273034
+10  0.222272  0.279529
+11  0.222038  0.281818
+12  0.227748  0.285324[0m
+2026-03-02 21:46:34,276 - libcity.utils.meteo_visualization - INFO - Predictions plot saved to D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\ASTGCN_Cloud_predictions.png
+2026-03-02 21:46:35,702 - libcity.utils.meteo_visualization - INFO - Analysis plot saved to D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\ASTGCN_Cloud_predictions_analysis.png
+2026-03-02 21:46:35,705 - root - INFO - [92mPrediction plot saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\ASTGCN_Cloud_predictions.png[0m
+2026-03-02 21:46:35,705 - root - INFO - [92mAnalysis plot saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\ASTGCN_Cloud_predictions_analysis.png[0m
+2026-03-02 21:46:35,709 - Baseline_ASTGCN_Cloud - INFO - Test summary saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\test_summary.txt
+2026-03-02 21:46:35,709 - Baseline_ASTGCN_Cloud - INFO - Test summary saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud\test_summary.txt
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - 
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - 
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - Experiment completed!
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - Experiment completed!
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO -   Output directory: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO -   Output directory: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_211045_ASTGCN_Cloud
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - ============================================================
+2026-03-02 21:46:35,712 - Baseline_ASTGCN_Cloud - INFO - ============================================================

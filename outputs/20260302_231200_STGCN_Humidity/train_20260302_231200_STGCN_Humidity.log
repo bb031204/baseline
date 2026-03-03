@@ -1,0 +1,379 @@
+2026-03-02 23:12:00,617 - Baseline_STGCN_Humidity - INFO - Log file: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\train_20260302_231200_STGCN_Humidity.log
+2026-03-02 23:12:00,617 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:00,621 - Baseline_STGCN_Humidity - INFO - Baseline Experiment
+2026-03-02 23:12:00,621 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:00,621 - Baseline_STGCN_Humidity - INFO -   Model:   STGCN
+2026-03-02 23:12:00,621 - Baseline_STGCN_Humidity - INFO -   Element: Humidity
+2026-03-02 23:12:00,621 - Baseline_STGCN_Humidity - INFO -   Output:  D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity
+2026-03-02 23:12:00,621 - Baseline_STGCN_Humidity - INFO -   Time:    20260302_231200
+2026-03-02 23:12:00,624 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:00,692 - Baseline_STGCN_Humidity - INFO - Random seed: 42
+2026-03-02 23:12:00,697 - Baseline_STGCN_Humidity - INFO - Config saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\config.json
+2026-03-02 23:12:00,697 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:00,697 - Baseline_STGCN_Humidity - INFO - Loading data...
+2026-03-02 23:12:00,699 - root - INFO - ============================================================
+2026-03-02 23:12:00,699 - root - INFO - Loading PKL dataset: Humidity
+2026-03-02 23:12:00,699 - root - INFO -   Kelvin to Celsius: False
+2026-03-02 23:12:00,703 - root - INFO -   Context mask: [True, True, True, True, True, True, True, False]
+2026-03-02 23:12:00,703 - root - INFO -   Selected context features: 7/8
+2026-03-02 23:12:00,703 - root - INFO - ============================================================
+2026-03-02 23:12:00,703 - root - INFO - Loading D:/bishe/WYB\humidity\trn.pkl
+2026-03-02 23:12:04,448 - root - INFO - Loading D:/bishe/WYB\humidity\val.pkl
+2026-03-02 23:12:05,032 - root - INFO - Loading D:/bishe/WYB\humidity\test.pkl
+2026-03-02 23:12:10,506 - root - INFO -   Train: x=(2300, 12, 2048, 1), y=(2300, 12, 2048, 1)
+2026-03-02 23:12:10,506 - root - INFO -   Val:   x=(329, 12, 2048, 1), y=(329, 12, 2048, 1)
+2026-03-02 23:12:10,506 - root - INFO -   Test:  x=(657, 12, 2048, 1), y=(657, 12, 2048, 1)
+2026-03-02 23:12:10,506 - root - INFO - ============================================================
+2026-03-02 23:12:10,506 - root - INFO - [Sampling] 样本采样...
+2026-03-02 23:12:10,511 - root - INFO -   Train: 2300 -> 1150 samples (50%)
+2026-03-02 23:12:12,738 - root - INFO -   Val: 使用全部样本 (ratio=1.0)
+2026-03-02 23:12:12,738 - root - INFO -   Test: 使用全部样本 (ratio=1.0)
+2026-03-02 23:12:12,738 - root - INFO - [OK] 样本采样完成
+2026-03-02 23:12:12,738 - root - INFO - ============================================================
+2026-03-02 23:12:12,738 - root - INFO - Loading D:/bishe/WYB\humidity\position.pkl
+2026-03-02 23:12:12,793 - root - INFO - [Sampling] Station sampling: 2048 -> 768
+2026-03-02 23:12:12,798 - root - INFO -   站点索引范围: 1 ~ 2044
+2026-03-02 23:12:15,806 - root - INFO -   Stations: 768
+2026-03-02 23:12:15,806 - root - INFO -   Train: (1150, 12, 768, 1), Val: (329, 12, 768, 1), Test: (657, 12, 768, 1)
+2026-03-02 23:12:17,283 - root - INFO -   Context features: 7 dimensions
+2026-03-02 23:12:17,283 - root - INFO - ============================================================
+2026-03-02 23:12:17,283 - root - INFO - Fitting StandardScaler (sklearn, same as HyperGKAN)...
+2026-03-02 23:12:17,590 - root - INFO -   Weather scaler mean: [78.58677797]
+2026-03-02 23:12:17,596 - root - INFO -   Weather scaler std:  [17.72114604]
+2026-03-02 23:12:29,066 - root - INFO -   Concatenated: weather(1) + context(7) = 8
+2026-03-02 23:12:29,071 - root - INFO - ============================================================
+2026-03-02 23:12:29,071 - root - INFO - Building adjacency matrix from position data (768 stations)...
+2026-03-02 23:12:34,426 - root - INFO - Adjacency matrix built: shape=(768, 768), non-zero=185624/589824
+2026-03-02 23:12:34,426 - root - INFO - ============================================================
+2026-03-02 23:12:34,426 - root - INFO - Creating DataLoaders...
+2026-03-02 23:12:34,594 - root - INFO -   Train batches: 72
+2026-03-02 23:12:34,594 - root - INFO -   Val batches:   21
+2026-03-02 23:12:34,594 - root - INFO -   Test batches:  42
+2026-03-02 23:12:34,594 - root - INFO -   Feature dim:   8 (weather=1 + context=7)
+2026-03-02 23:12:34,594 - root - INFO -   Output dim:    1
+2026-03-02 23:12:34,594 - root - INFO -   Num nodes:     768
+2026-03-02 23:12:34,594 - root - INFO - ============================================================
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO - Data loaded successfully
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO - Data loaded successfully
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Num nodes:    768
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Num nodes:    768
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Feature dim:  8
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Feature dim:  8
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Output dim:   1
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Output dim:   1
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Adj mx shape: (768, 768)
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO -   Adj mx shape: (768, 768)
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO - Creating model...
+2026-03-02 23:12:35,187 - Baseline_STGCN_Humidity - INFO - Creating model...
+2026-03-02 23:12:35,218 - root - INFO - You select quick mode to train STGCN model.
+2026-03-02 23:12:43,022 - root - INFO - Chebyshev_polynomial_Lk shape: (3, 768, 768)
+2026-03-02 23:12:43,555 - Baseline_STGCN_Humidity - INFO - Model: STGCN
+2026-03-02 23:12:43,555 - Baseline_STGCN_Humidity - INFO - Model: STGCN
+2026-03-02 23:12:43,555 - Baseline_STGCN_Humidity - INFO - Trainable parameters: 680,353
+2026-03-02 23:12:43,555 - Baseline_STGCN_Humidity - INFO - Trainable parameters: 680,353
+2026-03-02 23:12:43,576 - root - INFO - STGCN(
+  (st_conv1): STConvBlock(
+    (tconv1): TemporalConvLayer(
+      (align): Align()
+      (conv): Conv2d(8, 64, kernel_size=(3, 1), stride=(1, 1))
+    )
+    (sconv): SpatioConvLayer(
+      (align): Align()
+    )
+    (tconv2): TemporalConvLayer(
+      (align): Align()
+      (conv): Conv2d(32, 64, kernel_size=(3, 1), stride=(1, 1))
+    )
+    (ln): LayerNorm((768, 64), eps=1e-05, elementwise_affine=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (st_conv2): STConvBlock(
+    (tconv1): TemporalConvLayer(
+      (align): Align(
+        (conv1x1): Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))
+      )
+      (conv): Conv2d(64, 64, kernel_size=(3, 1), stride=(1, 1))
+    )
+    (sconv): SpatioConvLayer(
+      (align): Align()
+    )
+    (tconv2): TemporalConvLayer(
+      (align): Align()
+      (conv): Conv2d(32, 128, kernel_size=(3, 1), stride=(1, 1))
+    )
+    (ln): LayerNorm((768, 128), eps=1e-05, elementwise_affine=True)
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (output): OutputLayer(
+    (tconv1): TemporalConvLayer(
+      (align): Align()
+      (conv): Conv2d(128, 256, kernel_size=(4, 1), stride=(1, 1))
+    )
+    (ln): LayerNorm((768, 128), eps=1e-05, elementwise_affine=True)
+    (tconv2): TemporalConvLayer(
+      (align): Align()
+      (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (fc): FullyConvLayer(
+      (conv): Conv2d(128, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+)
+2026-03-02 23:12:43,579 - root - INFO - st_conv1.tconv1.conv.weight	torch.Size([64, 8, 3, 1])	cuda:0	True
+2026-03-02 23:12:43,581 - root - INFO - st_conv1.tconv1.conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 23:12:43,581 - root - INFO - st_conv1.sconv.theta	torch.Size([32, 32, 3])	cuda:0	True
+2026-03-02 23:12:43,583 - root - INFO - st_conv1.sconv.b	torch.Size([1, 32, 1, 1])	cuda:0	True
+2026-03-02 23:12:43,583 - root - INFO - st_conv1.tconv2.conv.weight	torch.Size([64, 32, 3, 1])	cuda:0	True
+2026-03-02 23:12:43,584 - root - INFO - st_conv1.tconv2.conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 23:12:43,584 - root - INFO - st_conv1.ln.weight	torch.Size([768, 64])	cuda:0	True
+2026-03-02 23:12:43,584 - root - INFO - st_conv1.ln.bias	torch.Size([768, 64])	cuda:0	True
+2026-03-02 23:12:43,584 - root - INFO - st_conv2.tconv1.align.conv1x1.weight	torch.Size([32, 64, 1, 1])	cuda:0	True
+2026-03-02 23:12:43,584 - root - INFO - st_conv2.tconv1.align.conv1x1.bias	torch.Size([32])	cuda:0	True
+2026-03-02 23:12:43,588 - root - INFO - st_conv2.tconv1.conv.weight	torch.Size([64, 64, 3, 1])	cuda:0	True
+2026-03-02 23:12:43,588 - root - INFO - st_conv2.tconv1.conv.bias	torch.Size([64])	cuda:0	True
+2026-03-02 23:12:43,588 - root - INFO - st_conv2.sconv.theta	torch.Size([32, 32, 3])	cuda:0	True
+2026-03-02 23:12:43,590 - root - INFO - st_conv2.sconv.b	torch.Size([1, 32, 1, 1])	cuda:0	True
+2026-03-02 23:12:43,590 - root - INFO - st_conv2.tconv2.conv.weight	torch.Size([128, 32, 3, 1])	cuda:0	True
+2026-03-02 23:12:43,592 - root - INFO - st_conv2.tconv2.conv.bias	torch.Size([128])	cuda:0	True
+2026-03-02 23:12:43,592 - root - INFO - st_conv2.ln.weight	torch.Size([768, 128])	cuda:0	True
+2026-03-02 23:12:43,592 - root - INFO - st_conv2.ln.bias	torch.Size([768, 128])	cuda:0	True
+2026-03-02 23:12:43,592 - root - INFO - output.tconv1.conv.weight	torch.Size([256, 128, 4, 1])	cuda:0	True
+2026-03-02 23:12:43,594 - root - INFO - output.tconv1.conv.bias	torch.Size([256])	cuda:0	True
+2026-03-02 23:12:43,594 - root - INFO - output.ln.weight	torch.Size([768, 128])	cuda:0	True
+2026-03-02 23:12:43,598 - root - INFO - output.ln.bias	torch.Size([768, 128])	cuda:0	True
+2026-03-02 23:12:43,598 - root - INFO - output.tconv2.conv.weight	torch.Size([128, 128, 1, 1])	cuda:0	True
+2026-03-02 23:12:43,598 - root - INFO - output.tconv2.conv.bias	torch.Size([128])	cuda:0	True
+2026-03-02 23:12:43,600 - root - INFO - output.fc.conv.weight	torch.Size([1, 128, 1, 1])	cuda:0	True
+2026-03-02 23:12:43,600 - root - INFO - output.fc.conv.bias	torch.Size([1])	cuda:0	True
+2026-03-02 23:12:43,600 - root - INFO - Total parameter numbers: 680353
+2026-03-02 23:12:43,602 - root - INFO - You select `rmsprop` optimizer.
+2026-03-02 23:12:46,652 - root - INFO - You select `steplr` lr_scheduler.
+2026-03-02 23:12:46,652 - root - WARNING - Received none train loss func and will use the loss func defined in the model.
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO - Executor: MeteoExecutor
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO - Executor: MeteoExecutor
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO -   Cache dir: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\model_cache
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO -   Cache dir: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\model_cache
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO -   Eval dir:  D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\evaluate_cache
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO -   Eval dir:  D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\evaluate_cache
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO - Starting training...
+2026-03-02 23:12:46,652 - Baseline_STGCN_Humidity - INFO - Starting training...
+2026-03-02 23:12:46,652 - root - INFO - 
+2026-03-02 23:12:46,652 - root - INFO - [96m============================================================[0m
+2026-03-02 23:12:46,657 - root - INFO - [1mStarting training: STGCN on Humidity[0m
+2026-03-02 23:12:46,657 - root - INFO - [96m  Total epochs: 100[0m
+2026-03-02 23:12:46,657 - root - INFO -   Device: cuda:0
+2026-03-02 23:12:46,657 - root - INFO -   Batch size: 16
+2026-03-02 23:12:46,657 - root - INFO -   Gradient accumulation steps: 4
+2026-03-02 23:12:46,657 - root - INFO -   Effective batch size: 64
+2026-03-02 23:12:46,657 - root - INFO - [96m============================================================[0m
+2026-03-02 23:12:59,415 - root - INFO - 
+2026-03-02 23:12:59,415 - root - INFO - [96m============================================================[0m
+2026-03-02 23:12:59,421 - root - INFO - [1mEpoch 1/100[0m
+2026-03-02 23:12:59,422 - root - INFO - [96m============================================================[0m
+2026-03-02 23:12:59,422 - root - INFO -   Train Loss:      285.0125
+2026-03-02 23:12:59,422 - root - INFO -   Validation Loss: 142.1107
+2026-03-02 23:12:59,423 - root - INFO - [93m  Val MAE   :       8.3175[0m
+2026-03-02 23:12:59,423 - root - INFO - [93m  Val RMSE  :       11.9211[0m
+2026-03-02 23:12:59,423 - root - INFO -   Learning Rate:   0.001000
+2026-03-02 23:12:59,424 - root - INFO -   Elapsed Time:    0.2 minutes
+2026-03-02 23:12:59,498 - root - INFO - Saved model at 0
+2026-03-02 23:12:59,498 - root - INFO - [92m  ** NEW BEST MODEL! Val Loss: 142.1107 (prev: inf)[0m
+2026-03-02 23:12:59,498 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:11,156 - root - INFO - 
+2026-03-02 23:13:11,156 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:11,156 - root - INFO - [1mEpoch 2/100[0m
+2026-03-02 23:13:11,156 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:11,156 - root - INFO -   Train Loss:      49.5940
+2026-03-02 23:13:11,156 - root - INFO -   Validation Loss: 161.3661
+2026-03-02 23:13:11,156 - root - INFO - [93m  Val MAE   :       9.2588[0m
+2026-03-02 23:13:11,156 - root - INFO - [93m  Val RMSE  :       12.7055[0m
+2026-03-02 23:13:11,156 - root - INFO -   Learning Rate:   0.001000
+2026-03-02 23:13:11,156 - root - INFO -   Elapsed Time:    0.4 minutes
+2026-03-02 23:13:11,156 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:22,829 - root - INFO - 
+2026-03-02 23:13:22,829 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:22,829 - root - INFO - [1mEpoch 3/100[0m
+2026-03-02 23:13:22,829 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:22,829 - root - INFO -   Train Loss:      23.8418
+2026-03-02 23:13:22,829 - root - INFO -   Validation Loss: 185.1204
+2026-03-02 23:13:22,834 - root - INFO - [93m  Val MAE   :       10.3929[0m
+2026-03-02 23:13:22,834 - root - INFO - [93m  Val RMSE  :       13.6022[0m
+2026-03-02 23:13:22,834 - root - INFO -   Learning Rate:   0.001000
+2026-03-02 23:13:22,834 - root - INFO -   Elapsed Time:    0.6 minutes
+2026-03-02 23:13:22,834 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:34,588 - root - INFO - 
+2026-03-02 23:13:34,588 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:34,588 - root - INFO - [1mEpoch 4/100[0m
+2026-03-02 23:13:34,588 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:34,588 - root - INFO -   Train Loss:      18.7813
+2026-03-02 23:13:34,588 - root - INFO -   Validation Loss: 180.3654
+2026-03-02 23:13:34,594 - root - INFO - [93m  Val MAE   :       9.8960[0m
+2026-03-02 23:13:34,594 - root - INFO - [93m  Val RMSE  :       13.4322[0m
+2026-03-02 23:13:34,594 - root - INFO -   Learning Rate:   0.001000
+2026-03-02 23:13:34,594 - root - INFO -   Elapsed Time:    0.8 minutes
+2026-03-02 23:13:34,594 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:46,445 - root - INFO - 
+2026-03-02 23:13:46,445 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:46,445 - root - INFO - [1mEpoch 5/100[0m
+2026-03-02 23:13:46,445 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:46,445 - root - INFO -   Train Loss:      14.0478
+2026-03-02 23:13:46,445 - root - INFO -   Validation Loss: 190.5141
+2026-03-02 23:13:46,445 - root - INFO - [93m  Val MAE   :       10.4399[0m
+2026-03-02 23:13:46,445 - root - INFO - [93m  Val RMSE  :       13.8007[0m
+2026-03-02 23:13:46,445 - root - INFO -   Learning Rate:   0.000700
+2026-03-02 23:13:46,445 - root - INFO -   Elapsed Time:    1.0 minutes
+2026-03-02 23:13:46,445 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:58,307 - root - INFO - 
+2026-03-02 23:13:58,307 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:58,307 - root - INFO - [1mEpoch 6/100[0m
+2026-03-02 23:13:58,307 - root - INFO - [96m============================================================[0m
+2026-03-02 23:13:58,307 - root - INFO -   Train Loss:      8.9746
+2026-03-02 23:13:58,307 - root - INFO -   Validation Loss: 198.2751
+2026-03-02 23:13:58,307 - root - INFO - [93m  Val MAE   :       10.4902[0m
+2026-03-02 23:13:58,307 - root - INFO - [93m  Val RMSE  :       14.0795[0m
+2026-03-02 23:13:58,307 - root - INFO -   Learning Rate:   0.000700
+2026-03-02 23:13:58,307 - root - INFO -   Elapsed Time:    1.2 minutes
+2026-03-02 23:13:58,307 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:10,314 - root - INFO - 
+2026-03-02 23:14:10,314 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:10,314 - root - INFO - [1mEpoch 7/100[0m
+2026-03-02 23:14:10,314 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:10,314 - root - INFO -   Train Loss:      8.5363
+2026-03-02 23:14:10,314 - root - INFO -   Validation Loss: 195.0156
+2026-03-02 23:14:10,314 - root - INFO - [93m  Val MAE   :       10.2798[0m
+2026-03-02 23:14:10,314 - root - INFO - [93m  Val RMSE  :       13.9704[0m
+2026-03-02 23:14:10,314 - root - INFO -   Learning Rate:   0.000700
+2026-03-02 23:14:10,314 - root - INFO -   Elapsed Time:    1.4 minutes
+2026-03-02 23:14:10,314 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:22,263 - root - INFO - 
+2026-03-02 23:14:22,263 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:22,263 - root - INFO - [1mEpoch 8/100[0m
+2026-03-02 23:14:22,263 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:22,268 - root - INFO -   Train Loss:      7.9379
+2026-03-02 23:14:22,268 - root - INFO -   Validation Loss: 206.3470
+2026-03-02 23:14:22,268 - root - INFO - [93m  Val MAE   :       10.6924[0m
+2026-03-02 23:14:22,268 - root - INFO - [93m  Val RMSE  :       14.3670[0m
+2026-03-02 23:14:22,268 - root - INFO -   Learning Rate:   0.000700
+2026-03-02 23:14:22,268 - root - INFO -   Elapsed Time:    1.6 minutes
+2026-03-02 23:14:22,268 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:34,379 - root - INFO - 
+2026-03-02 23:14:34,384 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:34,384 - root - INFO - [1mEpoch 9/100[0m
+2026-03-02 23:14:34,384 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:34,384 - root - INFO -   Train Loss:      9.5153
+2026-03-02 23:14:34,384 - root - INFO -   Validation Loss: 219.2183
+2026-03-02 23:14:34,384 - root - INFO - [93m  Val MAE   :       11.1642[0m
+2026-03-02 23:14:34,384 - root - INFO - [93m  Val RMSE  :       14.7989[0m
+2026-03-02 23:14:34,384 - root - INFO -   Learning Rate:   0.000700
+2026-03-02 23:14:34,384 - root - INFO -   Elapsed Time:    1.8 minutes
+2026-03-02 23:14:34,384 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:46,301 - root - INFO - 
+2026-03-02 23:14:46,301 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:46,306 - root - INFO - [1mEpoch 10/100[0m
+2026-03-02 23:14:46,306 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:46,306 - root - INFO -   Train Loss:      7.2506
+2026-03-02 23:14:46,306 - root - INFO -   Validation Loss: 216.6939
+2026-03-02 23:14:46,306 - root - INFO - [93m  Val MAE   :       10.8482[0m
+2026-03-02 23:14:46,306 - root - INFO - [93m  Val RMSE  :       14.7294[0m
+2026-03-02 23:14:46,306 - root - INFO -   Learning Rate:   0.000490
+2026-03-02 23:14:46,306 - root - INFO -   Elapsed Time:    2.0 minutes
+2026-03-02 23:14:46,306 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:58,368 - root - INFO - 
+2026-03-02 23:14:58,368 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:58,373 - root - INFO - [1mEpoch 11/100[0m
+2026-03-02 23:14:58,373 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:58,373 - root - INFO -   Train Loss:      4.9822
+2026-03-02 23:14:58,373 - root - INFO -   Validation Loss: 241.2959
+2026-03-02 23:14:58,373 - root - INFO - [93m  Val MAE   :       11.5774[0m
+2026-03-02 23:14:58,373 - root - INFO - [93m  Val RMSE  :       15.5295[0m
+2026-03-02 23:14:58,373 - root - INFO -   Learning Rate:   0.000490
+2026-03-02 23:14:58,373 - root - INFO -   Elapsed Time:    2.2 minutes
+2026-03-02 23:14:58,373 - root - INFO - [91mEarly stopping at epoch 11[0m
+2026-03-02 23:14:58,373 - root - INFO - 
+2026-03-02 23:14:58,373 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:58,373 - root - INFO - [92mTraining completed![0m
+2026-03-02 23:14:58,373 - root - INFO - [96m  Best epoch: 1[0m
+2026-03-02 23:14:58,373 - root - INFO - [96m  Best Val Loss: 142.1107[0m
+2026-03-02 23:14:58,373 - root - INFO - [93m  Best Val MAE:  8.3175[0m
+2026-03-02 23:14:58,373 - root - INFO - [93m  Best Val RMSE: 11.9211[0m
+2026-03-02 23:14:58,373 - root - INFO -   Total training time: 2.2 minutes
+2026-03-02 23:14:58,378 - root - INFO -   Avg train time/epoch: 4.2s
+2026-03-02 23:14:58,378 - root - INFO -   Avg eval time/epoch:  3.9s
+2026-03-02 23:14:58,378 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:58,451 - root - INFO - Loaded model at 0
+2026-03-02 23:14:58,939 - libcity.utils.meteo_visualization - INFO - Loss curve saved to D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\loss_curve.png
+2026-03-02 23:14:58,939 - root - INFO - [92mLoss curve saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\loss_curve.png[0m
+2026-03-02 23:14:58,939 - Baseline_STGCN_Humidity - INFO - Training finished, best val loss: 142.1107
+2026-03-02 23:14:58,939 - Baseline_STGCN_Humidity - INFO - Training finished, best val loss: 142.1107
+2026-03-02 23:14:58,939 - root - INFO - Saved model at D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\model_cache\STGCN_Humidity_best.m
+2026-03-02 23:14:58,980 - Baseline_STGCN_Humidity - INFO - Best model saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\model_cache\STGCN_Humidity_best.m
+2026-03-02 23:14:58,980 - Baseline_STGCN_Humidity - INFO - Best model saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\model_cache\STGCN_Humidity_best.m
+2026-03-02 23:14:58,983 - Baseline_STGCN_Humidity - INFO - Cleaned 1 intermediate checkpoint(s), kept only best model
+2026-03-02 23:14:58,983 - Baseline_STGCN_Humidity - INFO - Cleaned 1 intermediate checkpoint(s), kept only best model
+2026-03-02 23:14:58,983 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:14:58,983 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:14:58,985 - root - INFO - 
+2026-03-02 23:14:58,985 - root - INFO - [96m============================================================[0m
+2026-03-02 23:14:58,985 - root - INFO - [1mStarting evaluation on test set...[0m
+2026-03-02 23:14:58,985 - root - INFO - [96m============================================================[0m
+2026-03-02 23:15:06,840 - root - INFO - 
+2026-03-02 23:15:06,845 - root - INFO - [96m============================================================[0m
+2026-03-02 23:15:06,845 - root - INFO - [1mTest Results: STGCN on Humidity[0m
+2026-03-02 23:15:06,845 - root - INFO - [96m============================================================[0m
+2026-03-02 23:15:06,845 - root - INFO - [93m  Test MAE  : 8.5825[0m
+2026-03-02 23:15:06,845 - root - INFO - [93m  Test RMSE : 12.3121[0m
+2026-03-02 23:15:06,845 - root - INFO - [96m  Time steps: 12[0m
+2026-03-02 23:15:06,845 - root - INFO - [96m----------------------------------------[0m
+2026-03-02 23:15:06,845 - root - INFO - [1m  Step         MAE        RMSE[0m
+2026-03-02 23:15:06,845 - root - INFO - [96m----------------------------------------[0m
+2026-03-02 23:15:06,850 - root - INFO -      1      6.0793      8.5565
+2026-03-02 23:15:06,861 - root - INFO -      2      6.3403      8.8572
+2026-03-02 23:15:06,869 - root - INFO -      3      6.7096      9.4369
+2026-03-02 23:15:06,874 - root - INFO -      4      7.2592     10.2722
+2026-03-02 23:15:06,882 - root - INFO -      5      7.9232     11.2419
+2026-03-02 23:15:06,887 - root - INFO -      6      8.6026     12.1858
+2026-03-02 23:15:06,895 - root - INFO -      7      9.1589     12.9587
+2026-03-02 23:15:06,905 - root - INFO -      8      9.5857     13.5543
+2026-03-02 23:15:06,913 - root - INFO -      9      9.8945     13.9849
+2026-03-02 23:15:06,918 - root - INFO -     10     10.1203     14.3056
+2026-03-02 23:15:06,928 - root - INFO -     11     10.5403     14.7838
+2026-03-02 23:15:06,934 - root - INFO -     12     10.7764     15.0831
+2026-03-02 23:15:06,934 - root - INFO - [96m----------------------------------------[0m
+2026-03-02 23:15:06,934 - root - INFO - [1m   Avg      8.5825     12.3121[0m
+2026-03-02 23:15:06,934 - root - INFO - [96m============================================================[0m
+2026-03-02 23:15:13,246 - root - INFO - [92mPredictions saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\evaluate_cache\2026_03_02_23_15_06_STGCN_Humidity_predictions.npz[0m
+2026-03-02 23:15:13,287 - root - INFO - [92mMetrics saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\evaluate_cache\2026_03_02_23_15_13_STGCN_Humidity_metrics.csv[0m
+2026-03-02 23:15:13,298 - root - INFO - 
+[96m          MAE       RMSE
+1    6.079334   8.556485
+2    6.340275   8.857241
+3    6.709576   9.436866
+4    7.259195  10.272221
+5    7.923202  11.241935
+6    8.602587  12.185766
+7    9.158906  12.958705
+8    9.585744  13.554272
+9    9.894478  13.984926
+10  10.120298  14.305635
+11  10.540331  14.783755
+12  10.776400  15.083090[0m
+2026-03-02 23:15:20,553 - libcity.utils.meteo_visualization - INFO - Predictions plot saved to D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\STGCN_Humidity_predictions.png
+2026-03-02 23:15:23,712 - libcity.utils.meteo_visualization - INFO - Analysis plot saved to D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\STGCN_Humidity_predictions_analysis.png
+2026-03-02 23:15:23,719 - root - INFO - [92mPrediction plot saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\STGCN_Humidity_predictions.png[0m
+2026-03-02 23:15:23,719 - root - INFO - [92mAnalysis plot saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\STGCN_Humidity_predictions_analysis.png[0m
+2026-03-02 23:15:23,728 - Baseline_STGCN_Humidity - INFO - Test summary saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\test_summary.txt
+2026-03-02 23:15:23,728 - Baseline_STGCN_Humidity - INFO - Test summary saved to: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\test_summary.txt
+2026-03-02 23:15:23,731 - Baseline_STGCN_Humidity - INFO - 
+2026-03-02 23:15:23,731 - Baseline_STGCN_Humidity - INFO - 
+2026-03-02 23:15:23,733 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:15:23,733 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:15:23,733 - Baseline_STGCN_Humidity - INFO - Experiment completed!
+2026-03-02 23:15:23,733 - Baseline_STGCN_Humidity - INFO - Experiment completed!
+2026-03-02 23:15:23,735 - Baseline_STGCN_Humidity - INFO -   Output directory: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity
+2026-03-02 23:15:23,735 - Baseline_STGCN_Humidity - INFO -   Output directory: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity
+2026-03-02 23:15:23,736 - Baseline_STGCN_Humidity - INFO - ============================================================
+2026-03-02 23:15:23,736 - Baseline_STGCN_Humidity - INFO - ============================================================

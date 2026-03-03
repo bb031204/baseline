@@ -1,0 +1,64 @@
+============================================================
+  TEST RESULT SUMMARY
+============================================================
+  Model:           STGCN
+  Element:         Humidity
+  Timestamp:       20260302_231200
+  Output dir:      D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity
+============================================================
+
+[Model Info]
+  Trainable params:    680,353
+  Device:              cuda:0
+  Random seed:         42
+
+[Training Info]
+  Total epochs:        11
+  Best epoch:          1
+  Training time:       2.2 min
+  Best val loss:       142.1107
+  Best val MAE:        8.3175
+  Best val RMSE:       11.9211
+
+[Experiment Config]
+  Batch size:          16
+  Accumulation steps:  4
+  Effective batch:     64
+  Max epoch:           100
+  Learning rate:       0.001
+  Early stop:          True
+  Patience:            10
+  Num stations:        768
+  Train sample ratio:  0.5
+  Context features:    7/8 (longitude, latitude, altitude, year, month, day, hour)
+
+============================================================
+  TEST RESULTS
+============================================================
+  Test MAE:            8.5825
+  Test RMSE:           12.3121
+
+------------------------------------------------------------
+  Step           MAE          RMSE
+------------------------------------------------------------
+     1        6.0793        8.5565
+     2        6.3403        8.8572
+     3        6.7096        9.4369
+     4        7.2592       10.2722
+     5        7.9232       11.2419
+     6        8.6026       12.1858
+     7        9.1589       12.9587
+     8        9.5857       13.5543
+     9        9.8945       13.9849
+    10       10.1203       14.3056
+    11       10.5403       14.7838
+    12       10.7764       15.0831
+------------------------------------------------------------
+   Avg        8.5825       12.3121
+============================================================
+
+[Output Files]
+  Predictions: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\evaluate_cache\2026_03_02_23_15_06_STGCN_Humidity_predictions.npz
+  Metrics CSV: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\evaluate_cache\2026_03_02_23_15_13_STGCN_Humidity_metrics.csv
+  This summary: D:/bishe/WYB/bjut_MTS_prediction/outputs\20260302_231200_STGCN_Humidity\test_summary.txt
+============================================================
